@@ -110,7 +110,7 @@ const ROUTES = [
       { question: 'What file formats can I upload?', answer: 'You can upload a PDF or DOCX file. Both are supported. The file is sent to the QuickResume server and the Google Gemini API to extract the text and generate feedback; it is not kept in a database on our end afterwards (see the Privacy Policy).' },
       { question: 'Is the resume checker really free?', answer: 'Yes, fully free — no sign-up, no credit card, no limit on how many times you use it.' },
     ] },
-  { path: '/examples', title: 'Resume Examples by Role & Industry (2026) | QuickResume', keywords: 'resume examples, resume samples, resume example for software engineer, fresher resume example, resume example 2026, CV examples, sample resume', description: 'See what a winning resume looks like for software engineers, product managers, freshers, nurses and sales — the exact points recruiters scan for.',
+  { path: '/examples', datePublished: '2026-05-15', dateModified: '2026-10-14', title: 'Resume Examples by Role & Industry (2026) | QuickResume', keywords: 'resume examples, resume samples, resume example for software engineer, fresher resume example, resume example 2026, CV examples, sample resume', description: 'See what a winning resume looks like for software engineers, product managers, freshers, nurses and sales — the exact points recruiters scan for.',
     h1: 'Resume Examples by Role & Industry (2026)',
     intro: 'See what a winning resume looks like for software engineers, product managers, freshers, nurses, sales and more — with the exact skills, keywords and bullet points recruiters scan for in each role, ready to adapt for your own resume.',
     sections: [
@@ -338,6 +338,25 @@ for (const route of ROUTES) {
       })),
     });
     html = html.replace('</head>', `<script type="application/ld+json">${itemList}</script></head>`);
+  }
+
+  // Article structured data with machine-readable dates, for content pages that
+  // set datePublished/dateModified on their route (crawlers classify them as
+  // articles and look for the dates). Dates are the page's real first and last
+  // content-change dates from git history; update dateModified when the copy changes.
+  if (route.datePublished && route.dateModified) {
+    const article = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: route.h1 || route.title,
+      description: route.description,
+      mainEntityOfPage: url,
+      datePublished: route.datePublished,
+      dateModified: route.dateModified,
+      author: { '@id': `${SITE}/#org` },
+      publisher: { '@id': `${SITE}/#org` },
+    });
+    html = html.replace('</head>', `<script type="application/ld+json">${article}</script></head>`);
   }
 
   // WebApplication structured data for the pages that are genuinely free tools.
