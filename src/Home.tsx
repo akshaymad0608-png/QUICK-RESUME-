@@ -51,7 +51,7 @@ const HeroResume: FC = () => {
         <div className="text-[10px] tracking-[0.18em] mt-1">ATS SCORE</div>
       </motion.div>
 
-      <div className="absolute -bottom-5 left-4 sm:-left-6 bg-ink text-white rounded-[4px] border border-white/10 px-4 py-3 shadow-lift flex items-center gap-3">
+      <div className="absolute -bottom-5 left-4 sm:-left-6 bg-ink text-white rounded-xl border border-white/10 px-4 py-3 shadow-lift flex items-center gap-3">
         <Sparkles className="w-4 h-4 text-seal" />
         <div className="text-xs">
           <p className="font-semibold">AI rewrote 3 bullet points</p>
@@ -151,6 +151,7 @@ const FaqItem: FC<{ q: string; a: string }> = ({ q, a }) => {
 export const Home: FC = () => {
   const navigate = useNavigate();
   const { data, updateSection } = useResume();
+  const [heroQuery, setHeroQuery] = useState('');
 
   const handleSelectTemplate = (id: string, color?: string) => {
     updateSection('design', { ...data.design, template: id, color: color || '#14213D' });
@@ -182,37 +183,78 @@ export const Home: FC = () => {
         <ContinueResume />
 
         {/* ── Hero ─────────────────────────────────────────── */}
-        <section className="relative bg-ruled border-b border-line overflow-hidden">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-20 lg:pt-24 lg:pb-28 grid lg:grid-cols-[1.1fr_0.9fr] gap-14 lg:gap-10 items-center">
+        <section className="relative bg-ruled overflow-hidden">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-12 lg:pt-24 lg:pb-16 text-center">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
+              className="max-w-4xl mx-auto"
             >
               <p className="eyebrow mb-6">AI resume builder</p>
-              <h1 className="font-display text-[42px] leading-[1.03] sm:text-[60px] lg:text-[72px] text-ink font-semibold mb-7">
+              <h1 className="text-[42px] leading-[1.02] sm:text-[64px] lg:text-[80px] text-ink mb-7">
                 The resume that gets past the bots<span className="text-seal-deep">.</span>
               </h1>
-              <p className="text-[17px] sm:text-xl leading-[1.65] max-w-[34rem] mb-10 text-body">
+              <p className="text-[17px] sm:text-xl leading-[1.65] max-w-2xl mx-auto mb-9 text-body">
                 Pick an ATS-friendly template, let AI turn your experience into measurable achievements, and export a recruiter-ready PDF — in about ten minutes.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-3 mb-6">
+              {/* Search the template gallery */}
+              <form
+                role="search"
+                onSubmit={e => {
+                  e.preventDefault();
+                  const q = heroQuery.trim();
+                  navigate(q ? `/templates?q=${encodeURIComponent(q)}` : '/templates');
+                }}
+                className="flex items-center gap-2 max-w-2xl mx-auto bg-card border border-line rounded-full p-2 pl-6 shadow-card focus-within:border-pine transition-colors"
+              >
+                <Search className="w-5 h-5 text-mist shrink-0" aria-hidden="true" />
+                <input
+                  type="search"
+                  value={heroQuery}
+                  onChange={e => setHeroQuery(e.target.value)}
+                  aria-label="Search resume templates"
+                  placeholder="Search templates — developer, fresher, designer…"
+                  className="flex-1 min-w-0 bg-transparent outline-none text-[15px] sm:text-base text-ink placeholder:text-mist py-2"
+                />
+                <button
+                  type="submit"
+                  className="bg-pine text-white px-6 sm:px-8 py-3 text-[15px] font-semibold hover:bg-pine-deep transition-colors shrink-0"
+                >
+                  Search
+                </button>
+              </form>
+
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-2" aria-label="Popular template categories">
+                <span className="text-sm font-semibold text-mist mr-1">Popular:</span>
+                {['Fresher', 'Developer', 'Designer', 'Executive', 'Marketing', 'ATS Friendly'].map(c => (
+                  <Link
+                    key={c}
+                    to={`/templates?category=${encodeURIComponent(c)}`}
+                    className="rounded-full bg-pine-tint hover:bg-line text-ink text-[13px] font-semibold px-4 py-2 transition-colors"
+                  >
+                    {c}
+                  </Link>
+                ))}
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-3 justify-center mt-10 mb-5">
                 <button
                   onClick={() => navigate('/start')}
-                  className="bg-pine text-white rounded-[6px] px-8 py-[17px] text-[15px] font-semibold tracking-[0.01em] hover:bg-pine-deep transition-colors flex items-center justify-center gap-2 shadow-card"
+                  className="bg-pine text-white px-8 py-[17px] text-[15px] font-semibold hover:bg-pine-deep transition-colors flex items-center justify-center gap-2 shadow-card"
                 >
                   Create my resume <ArrowRight className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => navigate('/improve')}
-                  className="rounded-[6px] px-8 py-[17px] text-[15px] font-semibold tracking-[0.01em] border border-line text-ink hover:border-ink/35 hover:bg-card transition-colors flex items-center justify-center gap-2 bg-card shadow-hair"
+                  className="rounded-full px-8 py-[17px] text-[15px] font-semibold border border-line text-ink hover:border-ink/40 transition-colors flex items-center justify-center gap-2 bg-card"
                 >
                   <Upload className="w-4 h-4" /> Improve my existing resume
                 </button>
               </div>
 
-              <p className="font-mono text-[11px] tracking-[0.14em] uppercase text-mist">
+              <p className="text-[13px] font-medium text-mist">
                 Free PDF export · No credit card · 60+ templates
               </p>
             </motion.div>
@@ -221,7 +263,7 @@ export const Home: FC = () => {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.15 }}
-              className="px-2 sm:px-6"
+              className="mt-16 mx-auto max-w-3xl rounded-3xl bg-pine-tint px-6 sm:px-16 pt-12 pb-14"
             >
               <HeroResume />
             </motion.div>
@@ -290,7 +332,7 @@ export const Home: FC = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-60px' }}
                   transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className="relative rounded-[28px] bg-card border border-line p-7 sm:p-8 flex flex-col"
+                  className="relative rounded-3xl bg-card border border-line p-7 sm:p-8 flex flex-col"
                 >
                   <div className="w-14 h-14 rounded-2xl bg-ink text-seal flex items-center justify-center mb-8">
                     <Icon className="w-6 h-6" aria-hidden="true" />
@@ -324,7 +366,7 @@ export const Home: FC = () => {
                 <button
                   key={t.title}
                   onClick={() => navigate(t.to)}
-                  className="bg-ink text-left p-7 sm:p-9 hover:bg-[#161D33] transition-colors group"
+                  className="bg-ink text-left p-7 sm:p-9 hover:bg-[#1A1930] transition-colors group"
                 >
                   <t.icon className="w-[22px] h-[22px] text-seal mb-6" />
                   <h3 className="font-display text-[19px] font-semibold text-white mb-2.5 flex items-center gap-2">
@@ -363,9 +405,9 @@ export const Home: FC = () => {
               >
                 <Link
                   to={`/templates?category=${encodeURIComponent(t.category)}`}
-                  className="group h-full flex flex-col rounded-[8px] border border-line bg-card p-5 sm:p-6 hover:border-ink/25 hover:shadow-card focus-visible:border-pine transition-all"
+                  className="group h-full flex flex-col rounded-2xl border border-line bg-card p-5 sm:p-6 hover:border-ink/25 hover:shadow-card focus-visible:border-pine transition-all"
                 >
-                  <span className="w-10 h-10 rounded-[6px] bg-pine-tint text-pine flex items-center justify-center mb-5 group-hover:bg-pine group-hover:text-seal transition-colors">
+                  <span className="w-10 h-10 rounded-full bg-pine-tint text-pine flex items-center justify-center mb-5 group-hover:bg-pine group-hover:text-seal transition-colors">
                     <t.icon className="w-[18px] h-[18px]" />
                   </span>
                   <h3 className="font-semibold text-ink text-[15px] mb-1.5">{t.category}</h3>
@@ -405,8 +447,8 @@ export const Home: FC = () => {
 
             <div className="grid md:grid-cols-3 gap-6">
               {AUDIENCES.map(a => (
-                <div key={a.title} className="bg-paper border border-line rounded-[10px] p-7 sm:p-9 flex flex-col">
-                  <div className="w-11 h-11 rounded-[6px] bg-pine text-seal flex items-center justify-center mb-7">
+                <div key={a.title} className="bg-paper border border-line rounded-2xl p-7 sm:p-9 flex flex-col">
+                  <div className="w-11 h-11 rounded-full bg-pine text-seal flex items-center justify-center mb-7">
                     <a.icon className="w-5 h-5" />
                   </div>
                   <h3 className="font-display text-[23px] font-semibold text-ink mb-3.5">{a.title}</h3>
@@ -423,7 +465,7 @@ export const Home: FC = () => {
 
         {/* ── Already have a resume ────────────────────────── */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
-          <div className="relative overflow-hidden rounded-[14px] bg-pine text-white px-6 sm:px-14 py-14 lg:py-20">
+          <div className="relative overflow-hidden rounded-2xl bg-pine text-white px-6 sm:px-14 py-14 lg:py-20">
             {/* Ruled texture, kept faint so the copy stays legible on it. Gold
                 rather than white: on navy, white rules grey out the band. */}
             <div
@@ -434,7 +476,7 @@ export const Home: FC = () => {
               }}
             />
             {/* A single hairline inset reads as a plate edge. */}
-            <div aria-hidden="true" className="pointer-events-none absolute inset-3 rounded-[10px] border border-white/10" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-3 rounded-2xl border border-white/10" />
             <div className="relative grid lg:grid-cols-[1.25fr_0.75fr] gap-10 lg:gap-14 items-center">
               <div>
                 <p className="eyebrow mb-5 !text-seal">Already have one?</p>
@@ -448,13 +490,13 @@ export const Home: FC = () => {
                 <div className="flex flex-col sm:flex-row gap-3">
                   <button
                     onClick={() => navigate('/improve')}
-                    className="bg-seal text-ink rounded-[6px] px-8 py-[17px] text-[15px] font-semibold tracking-[0.01em] hover:bg-[#D9B463] transition-colors inline-flex items-center justify-center gap-2"
+                    className="bg-seal text-ink rounded-full px-8 py-[17px] text-[15px] font-semibold tracking-[0.01em] hover:bg-[#A58CFF] transition-colors inline-flex items-center justify-center gap-2"
                   >
                     <Upload className="w-4 h-4" /> Upload my resume
                   </button>
                   <Link
                     to="/ai-tools"
-                    className="rounded-[6px] px-8 py-[17px] text-[15px] font-semibold tracking-[0.01em] border border-white/25 text-white hover:border-white/60 transition-colors inline-flex items-center justify-center gap-2"
+                    className="rounded-full px-8 py-[17px] text-[15px] font-semibold tracking-[0.01em] border border-white/25 text-white hover:border-white/60 transition-colors inline-flex items-center justify-center gap-2"
                   >
                     See what it checks <ArrowRight className="w-4 h-4" />
                   </Link>
@@ -504,7 +546,7 @@ export const Home: FC = () => {
             </p>
             <button
               onClick={() => navigate('/start')}
-              className="bg-seal text-ink rounded-[6px] px-10 py-[17px] text-[15px] font-semibold tracking-[0.01em] hover:bg-[#D9B463] transition-colors inline-flex items-center gap-2"
+              className="bg-seal text-ink rounded-full px-10 py-[17px] text-[15px] font-semibold tracking-[0.01em] hover:bg-[#A58CFF] transition-colors inline-flex items-center gap-2"
             >
               Start building for free <ArrowRight className="w-4 h-4" />
             </button>
