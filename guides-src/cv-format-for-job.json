@@ -1,0 +1,82 @@
+{
+ "slug": "cv-format-for-job",
+ "title": "CV Format for Job (2026): Layout, Sections & Example",
+ "h1": "CV Format for a Job Application",
+ "description": "The CV format for a job in India: section order, what goes at the top, one or two pages, a worked fictional example and a checklist before you send.",
+ "lede": "Most employers in India say CV and mean a resume. This guide gives you one clean format that works for private-sector jobs, shows what to put in each section and explains when a longer academic CV is different.",
+ "quickAnswer": "<p>Use a <b>single-column, reverse-chronological CV</b>: header, short summary, work experience, education, skills and certifications. Keep it to <b>one page</b> for up to about five years of experience and <b>two pages at most</b> after that. Save and send it as a <b>PDF</b>.</p>",
+ "published": "2026-12-07",
+ "sections": [
+  {
+   "h2": "CV or resume: which word do employers mean?",
+   "html": "<p>In Indian private-sector hiring the two words are used for the same document: a short summary of your work, education and skills. A job post that says \"send your CV\" almost always wants a one- or two-page resume. The longer, detailed CV, with publications, conference talks and research, is mainly for academic, scientific and some government roles. The full difference is in <a href=\"https://quickresume.business/cv-vs-resume\">CV vs resume</a>.</p><p>If you are unsure, send the short version. A recruiter can ask for more detail, but few will read five pages on a first look.</p>"
+  },
+  {
+   "h2": "The standard CV format, section by section",
+   "html": "<ol><li><b>Header:</b> your name, phone number, a professional email, city and a LinkedIn link. Keep the name large and clear.</li><li><b>Professional summary:</b> two to four lines saying who you are, your strongest skills and what you are looking for.</li><li><b>Work experience:</b> newest role first. For each role, give the job title, company, city and dates, then 3 to 5 bullets.</li><li><b>Education:</b> degree, college or university, year of passing and marks if they help you.</li><li><b>Skills:</b> a short, honest list of tools and abilities that match the job post.</li><li><b>Certifications and projects:</b> only the ones relevant to the role.</li></ol><p>Use plain headings such as Experience, Education and Skills. Applicant tracking systems look for exactly these words. If you are new to them, read what an ATS resume is in this guide: <a href=\"https://quickresume.business/what-is-an-ats-resume\">what is an ATS resume</a>.</p>"
+  },
+  {
+   "h2": "What to put in the header, and what to leave out",
+   "html": "<p>Include your name, mobile number, email, city and LinkedIn or portfolio link. A full postal address is not needed; the city is enough.</p><p>Date of birth, marital status, father's name, religion and similar personal details are not part of a modern private-sector CV and do not help your application. They belong in a biodata, which is a different document; see <a href=\"https://quickresume.business/biodata-format-for-job\">biodata format for a job</a>. Add a photo only if the employer asks for one; <a href=\"https://quickresume.business/photo-on-resume-india\">photo on resume in India</a> explains when.</p>"
+  },
+  {
+   "h2": "Change the order for your stage",
+   "html": "<p><b>Fresher or recent graduate:</b> put education, projects, internships and skills near the top, because that is your strongest material. See <a href=\"https://quickresume.business/resume-format-for-freshers\">resume format for freshers</a>.</p><p><b>Experienced professional:</b> lead with the summary and work experience, with education below. See <a href=\"https://quickresume.business/resume-format-for-experienced\">resume format for experienced professionals</a>.</p><p><b>Changing careers:</b> start with a skills-focused summary and a projects or relevant-achievements section before your full work history. See <a href=\"https://quickresume.business/resume-for-career-change\">career change resume</a>.</p>"
+  },
+  {
+   "h2": "A short fictional example",
+   "html": "<div class=\"card\"><b>Fictional example</b><p><b>Pooja Deshmukh</b><br>Pune · +91 98xxx xxxxx · pooja.deshmukh@example.com · linkedin.com/in/pooja-deshmukh</p><p><b>Summary</b><br>HR executive with 4 years in IT recruitment. Closed 120+ technical hires and cut average time to hire from 38 to 27 days. Looking for a talent acquisition role in a product company.</p><p><b>Experience</b><br><b>Talent Acquisition Executive</b>, Brightwave Technologies, Pune · Jun 2022 to Present<br>• Hired 60 engineers across 9 teams in the last 12 months<br>• Reduced time to hire from 38 to 27 days by pre-screening with a shared scorecard<br>• Built a referral drive that supplied 22% of all hires</p><p><b>Education</b><br>MBA (HR), Savitribai Phule Pune University, 2022</p></div><p>Every bullet starts with a verb, carries a number where one honestly exists and fits on one line or two. If you have no numbers, describe the scope instead, such as the team size or number of clients.</p>"
+  },
+  {
+   "h2": "Layout rules that keep a CV readable",
+   "html": "<ul><li>One column. Tables, text boxes and heavy graphics can break ATS parsing.</li><li>A readable font, 10 to 12 pt for body text, with clear headings.</li><li>Margins of about 1.5 to 2 cm and consistent spacing between sections.</li><li>Consistent dates, for example Jun 2022 to Present, throughout.</li><li>One accent colour at most. Black text on white is always safe.</li><li>Save as PDF and name it clearly, for example <i>Pooja_Deshmukh_CV.pdf</i>. If a portal demands Word, see <a href=\"https://quickresume.business/pdf-or-word-resume\">PDF or Word resume</a>.</li></ul>"
+  },
+  {
+   "h2": "When a longer, academic CV is correct",
+   "html": "<p>For a lecturer post, a research role or a fellowship, a longer CV is normal. Add sections for publications, conference presentations, grants, teaching experience and references, and expect several pages. Keep the same clean structure and reverse-chronological order, and follow any format the institution publishes.</p>"
+  },
+  {
+   "h2": "Checklist before you send",
+   "html": "<ul><li>Name, phone and email are correct, and the email looks professional.</li><li>The summary names your role, strengths and goal in under four lines.</li><li>Every role has results or clear scope, not just duties.</li><li>Skills match the job post and you can speak to each one.</li><li>No spelling errors, and dates are consistent.</li><li>One page, or two if you truly need it, saved as PDF.</li></ul><p>You can run your file through the free <a href=\"https://quickresume.business/ats-resume-checker\">ATS resume checker</a> to see how a parser reads it.</p>"
+  }
+ ],
+ "faqs": [
+  {
+   "q": "What is the correct CV format for a job in India?",
+   "a": "A single-column, reverse-chronological format: header, short summary, experience, education, skills and certifications. Keep it to one or two pages and send it as a PDF."
+  },
+  {
+   "q": "Is a CV the same as a resume in India?",
+   "a": "For most private-sector jobs, yes. Employers who ask for a CV usually want a one- or two-page resume. Academic and research roles use a longer CV."
+  },
+  {
+   "q": "How many pages should a CV be?",
+   "a": "One page for freshers and up to about five years of experience, and two pages at most for longer careers. Academic CVs can be longer."
+  },
+  {
+   "q": "Should I add a photo, date of birth and marital status to my CV?",
+   "a": "Not for most private-sector jobs. Leave out date of birth, marital status and similar details, and add a photo only if the employer asks for it."
+  },
+  {
+   "q": "Should I send my CV as PDF or Word?",
+   "a": "PDF, unless the employer or portal asks for Word. A PDF keeps your layout the same on every device."
+  }
+ ],
+ "related": [
+  "cv-vs-resume",
+  "resume-format-for-freshers",
+  "resume-format-for-experienced",
+  "biodata-format-for-job",
+  "simple-resume-format",
+  "how-long-should-a-resume-be",
+  "what-is-an-ats-resume",
+  "photo-on-resume-india"
+ ],
+ "cta": {
+  "title": "Make your CV in minutes - free",
+  "text": "Pick an ATS-friendly template, add your details and download a clean PDF.",
+  "href": "https://quickresume.business/templates",
+  "label": "Create my CV"
+ },
+ "note": "If a job post gives its own CV format, follow that format exactly."
+}

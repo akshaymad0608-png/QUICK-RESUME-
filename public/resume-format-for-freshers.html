@@ -124,8 +124,8 @@
 }
 </script>
 <style>
-  :root{--paper:#F6F7FA;--card:#fff;--ink:#0B1020;--ink-soft:#283044;--pine:#14213D;--pine-deep:#0E1830;--tint:#EDF0F6;--mist:#5B6478;--line:#E3E7EF;--gold:#C9A24A;--btn-bg:#14213D;--btn-bg-hover:#0E1830;--btn-fg:#fff}
-  @media(prefers-color-scheme:dark){:root{--paper:#0B1020;--card:#121A30;--ink:#F6F7FA;--ink-soft:#C8CEDC;--pine:#C9A24A;--pine-deep:#E0BE6E;--tint:#151E36;--mist:#9BA4B9;--line:#232C45;--btn-bg:#C9A24A;--btn-bg-hover:#E0BE6E;--btn-fg:#0B1020}}
+  :root{--paper:#FFFFFF;--card:#fff;--ink:#0D0C22;--ink-soft:#2A2940;--pine:#0D0C22;--pine-deep:#2A2940;--tint:#F3F3F4;--mist:#6E6D7A;--line:#E7E7E9;--gold:#8B6CFF;--btn-bg:#0D0C22;--btn-bg-hover:#2A2940;--btn-fg:#fff}
+  @media(prefers-color-scheme:dark){:root{--paper:#0D0C22;--card:#0D0C22;--ink:#FFFFFF;--ink-soft:#C9C8D6;--pine:#8B6CFF;--pine-deep:#B8A4FF;--tint:#17163A;--mist:#A8A7B8;--line:#2A2940;--btn-bg:#8B6CFF;--btn-bg-hover:#B8A4FF;--btn-fg:#0D0C22}}
   *{box-sizing:border-box}
   body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
   a{color:var(--pine);text-decoration:none}a:hover{text-decoration:underline}
@@ -133,17 +133,17 @@
   header.site{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   .pill{max-width:1100px;margin:0 auto;height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px}
   .logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}.logo:hover{text-decoration:none}
-  .wm{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:22px;letter-spacing:-.01em;color:var(--ink)}.wm b{font-weight:600;color:#8A6A1E}
+  .wm{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.03em;color:var(--ink)}.wm b{font-weight:800;color:#5B3DF5}
   .nav{display:flex;align-items:center;gap:2px}.nav a{color:var(--ink-soft);font-size:14.5px;font-weight:600;padding:8px 12px;text-decoration:none}.nav a:hover{color:var(--ink);text-decoration:none}
   .nav a.cta-pill{background:var(--btn-bg);color:var(--btn-fg);padding:11px 20px;margin-left:8px;border-radius:6px}.nav a.cta-pill:hover{background:var(--btn-bg-hover);color:var(--btn-fg)}
-  @media(prefers-color-scheme:dark){.wm b{color:#C9A24A}}
-  h1,h2{font-family:"Playfair Display",Georgia,serif}
+  @media(prefers-color-scheme:dark){.wm b{color:#8B6CFF}}
+  h1,h2{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:800;letter-spacing:-.03em}
   main a:not(.btn):not(.related a){text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
   .crumbs{font-size:13px;color:var(--mist);padding:18px 0 0}.crumbs a{color:var(--mist)}
-  h1{font-size:34px;line-height:1.15;margin:12px 0 8px;font-weight:800;letter-spacing:-.02em}
+  h1{font-size:34px;line-height:1.15;margin:12px 0 8px;font-weight:800;letter-spacing:-.03em}
   .lede{font-size:18px;color:var(--mist);margin:0 0 8px}
   .meta{font-size:13px;color:var(--mist);margin:8px 0 26px}
-  h2{font-size:24px;margin:36px 0 10px;font-weight:750;letter-spacing:-.01em}
+  h2{font-size:24px;margin:36px 0 10px;font-weight:800;letter-spacing:-.03em}
   h3{font-size:18px;margin:22px 0 6px}
   p{margin:12px 0}ul,ol{margin:12px 0;padding-left:22px}li{margin:5px 0}
   table{width:100%;border-collapse:collapse;margin:14px 0}
@@ -164,11 +164,11 @@
   @media(max-width:600px){h1{font-size:27px}.nav a:not(.cta-pill){display:none}table{font-size:13px}th,td{padding:8px}}
 @media(max-width:600px){.related a{padding:12px 16px}.crumbs{padding-top:12px}.crumbs a,footer a{display:inline-block;padding:10px 2px}}
 @media(max-width:600px){.pill{padding:0 12px;gap:8px}.wm{font-size:20px}.nav a.cta-pill{white-space:nowrap;padding:9px 14px;font-size:13px;margin-left:0}}
-  #qrc{position:fixed;z-index:60;left:12px;right:12px;bottom:12px;max-width:560px;border-radius:28px;background:#0B1020;color:#F6F7FA;box-shadow:0 18px 50px rgba(11,16,32,.35);padding:16px 18px;font:14px/1.55 Inter,system-ui,sans-serif}
-  #qrc b{font:600 17px "Playfair Display",Georgia,serif;display:block}#qrc p{margin:4px 0 0;color:rgba(246,247,250,.8);font-size:13px}#qrc p a{color:#F6F7FA;text-decoration:underline}
+  #qrc{position:fixed;z-index:60;left:12px;right:12px;bottom:12px;max-width:560px;border-radius:28px;background:#0D0C22;color:#FFFFFF;box-shadow:0 18px 50px rgba(11,16,32,.35);padding:16px 18px;font:14px/1.55 Inter,system-ui,sans-serif}
+  #qrc b{font:600 17px "Plus Jakarta Sans",system-ui,sans-serif;display:block}#qrc p{margin:4px 0 0;color:rgba(255,255,255,.8);font-size:13px}#qrc p a{color:#FFFFFF;text-decoration:underline}
   #qrc .opts{margin-top:10px;display:none}#qrc.cfg .opts{display:block}#qrc label{display:flex;justify-content:space-between;gap:10px;background:rgba(255,255,255,.1);border-radius:16px;padding:9px 14px;margin-top:8px;font-size:13px}
-  #qrc .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#qrc button{font:600 13px Inter,system-ui,sans-serif;border-radius:999px;padding:9px 18px;cursor:pointer;border:1px solid rgba(255,255,255,.4);background:none;color:#F6F7FA}
-  #qrc button.pri{background:#F6F7FA;color:#0B1020;border-color:#F6F7FA}#qrc button.lnk{border-color:transparent;color:rgba(246,247,250,.75)}
+  #qrc .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#qrc button{font:600 13px Inter,system-ui,sans-serif;border-radius:999px;padding:9px 18px;cursor:pointer;border:1px solid rgba(255,255,255,.4);background:none;color:#FFFFFF}
+  #qrc button.pri{background:#FFFFFF;color:#0D0C22;border-color:#FFFFFF}#qrc button.lnk{border-color:transparent;color:rgba(255,255,255,.75)}
   @media(min-width:640px){#qrc{left:24px;right:auto;bottom:24px}}
   @media(prefers-color-scheme:dark){.logo svg rect:first-child{stroke:rgba(255,255,255,.22);stroke-width:1.5}}
 </style>
@@ -176,12 +176,12 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1PF8P1FRWC"></script>
 <meta name="google-adsense-account" content="ca-pub-4380996737976478" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4380996737976478" crossorigin="anonymous"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" media="print" onload="this.media='all'" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&display=swap" media="print" onload="this.media='all'" />
 </head>
 <body>
 <header class="site">
   <div class="pill">
-    <a class="logo" href="https://quickresume.business/" aria-label="QuickResume home"><svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="8" fill="#0B1020"/><rect x="9" y="10" width="12" height="2.6" rx="1.3" fill="#fff"/><rect x="9" y="16" width="18" height="2.6" rx="1.3" fill="#9BA4B9"/><rect x="9" y="22" width="10" height="2.6" rx="1.3" fill="#9BA4B9" opacity=".6"/><path d="M10 27.5 L18 20.5 L22 24 L28.5 16.5" stroke="#C9A24A" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M23.5 15.5 h5.5 v5.5" stroke="#C9A24A" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="wm">Quick<b>Resume</b></span></a>
+    <a class="logo" href="https://quickresume.business/" aria-label="QuickResume home"><svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="8" fill="#0D0C22"/><rect x="9" y="10" width="12" height="2.6" rx="1.3" fill="#fff"/><rect x="9" y="16" width="18" height="2.6" rx="1.3" fill="#A8A7B8"/><rect x="9" y="22" width="10" height="2.6" rx="1.3" fill="#A8A7B8" opacity=".6"/><path d="M10 27.5 L18 20.5 L22 24 L28.5 16.5" stroke="#8B6CFF" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M23.5 15.5 h5.5 v5.5" stroke="#8B6CFF" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="wm">Quick<b>Resume</b></span></a>
     <nav class="nav">
       <a href="https://quickresume.business/templates">Templates</a>
       <a href="https://quickresume.business/improve">ATS Checker</a>

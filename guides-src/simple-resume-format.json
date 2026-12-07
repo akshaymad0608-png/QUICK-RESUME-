@@ -1,0 +1,78 @@
+{
+ "slug": "simple-resume-format",
+ "title": "Simple Resume Format (2026): Clean One-Page Layout",
+ "h1": "Simple Resume Format",
+ "description": "A simple resume format that recruiters can scan in seconds: the one-page layout, five sections, fonts and spacing, a fictional example and common mistakes.",
+ "lede": "A simple resume is not a plain one. It is a resume where nothing gets in the way of your experience. This guide shows the layout, the five sections and the small choices that make it easy to read.",
+ "quickAnswer": "<p>A simple resume format is <b>one page, one column, black text on white</b>, with five sections in this order: header, summary, experience (or projects), education and skills. Use a standard font at <b>10 to 12 pt</b>, clear headings and consistent dates, and save it as a <b>PDF</b>.</p>",
+ "published": "2026-12-07",
+ "sections": [
+  {
+   "h2": "What makes a resume format simple",
+   "html": "<p>Recruiters often spend well under a minute on a first look, and parsing software reads your file from top to bottom. A simple format helps both. There is one column so the reading order is obvious, the headings are the standard ones, and there are no icons, skill bars or photos competing for attention.</p><p>Simple does not mean you cannot choose a template with a little style. A thin accent line under each heading is fine. What matters is that the structure stays predictable.</p>"
+  },
+  {
+   "h2": "The five-section layout",
+   "html": "<ol><li><b>Header:</b> name, phone, email, city and one link such as LinkedIn.</li><li><b>Summary:</b> two to three lines. Say your role or target role and your strongest strengths.</li><li><b>Experience or projects:</b> newest first, with 3 to 4 bullets per entry. Freshers can lead with projects and internships.</li><li><b>Education:</b> degree, institute, year and marks if they are strong.</li><li><b>Skills:</b> a short list of tools and abilities that match the job.</li></ol><p>Add a sixth block, such as certifications or languages, only if it supports the role. If the page starts to feel crowded, remove something rather than shrinking the font.</p>"
+  },
+  {
+   "h2": "Fonts, spacing and margins",
+   "html": "<ul><li><b>Font:</b> a clean sans-serif or serif such as Calibri, Arial, Georgia or Inter. One font family for the whole page.</li><li><b>Size:</b> 10 to 12 pt for body text and 14 to 20 pt for your name.</li><li><b>Margins:</b> about 1.5 to 2 cm on all sides.</li><li><b>Spacing:</b> a clear gap before each heading and tight spacing between bullets.</li><li><b>Colour:</b> black text, and at most one accent colour for headings.</li></ul>"
+  },
+  {
+   "h2": "A simple example for a fresher",
+   "html": "<div class=\"card\"><b>Fictional example</b><p><b>Aditya Rao</b><br>Hyderabad · +91 98xxx xxxxx · aditya.rao@example.com · linkedin.com/in/aditya-rao</p><p><b>Summary</b><br>B.Com graduate with an internship in accounts and strong Excel and Tally skills. Looking for an accounts executive role.</p><p><b>Internship</b><br><b>Accounts Intern</b>, Rao and Co., Hyderabad · May to Jul 2026<br>• Entered 250+ purchase invoices in Tally each week<br>• Matched vendor statements and flagged 14 mismatches<br>• Built an Excel sheet that cut month-end checking time by half</p><p><b>Education</b><br>B.Com, Osmania University, 2026 · 8.2 CGPA</p><p><b>Skills</b><br>Tally Prime · MS Excel (VLOOKUP, pivot tables) · GST basics · Typing 40 wpm</p></div><p>Notice the page uses no tables, columns or icons, and every line earns its place. For more fresher-specific structure, see <a href=\"https://quickresume.business/resume-format-for-freshers\">resume format for freshers</a>.</p>"
+  },
+  {
+   "h2": "Mistakes that make a simple resume worse",
+   "html": "<ul><li>Cramming in text by shrinking the font below 10 pt instead of cutting content.</li><li>Writing duties instead of results, such as \"responsible for accounts\".</li><li>Using several fonts, many colours or decorative icons.</li><li>Putting contact details only in the page header, where some parsers skip them.</li><li>Leaving long gaps or inconsistent dates without a short note.</li></ul><p>Our guide to <a href=\"https://quickresume.business/resume-mistakes-to-avoid\">common resume mistakes</a> covers more of these with fixes.</p>"
+  },
+  {
+   "h2": "When a simple format is not enough",
+   "html": "<p>Designers, marketers and other creative roles may need a layout that shows personality or a portfolio. For those jobs, pick a creative template, and keep a plain version ready for online portals. For the most senior roles, a two-page format with a stronger summary and achievement section is normal; see <a href=\"https://quickresume.business/resume-format-for-experienced\">resume format for experienced professionals</a>.</p>"
+  },
+  {
+   "h2": "Quick checklist",
+   "html": "<ul><li>One page, one column, five sections.</li><li>Standard headings and a readable font.</li><li>Every bullet starts with a verb and shows scope or a result.</li><li>Dates are consistent and in the same style.</li><li>No spelling errors, and the file name is clear.</li><li>Saved as PDF.</li></ul>"
+  }
+ ],
+ "faqs": [
+  {
+   "q": "What is the simplest resume format?",
+   "a": "A one-page, single-column resume with a header, short summary, experience or projects, education and skills, in black text on white with standard headings."
+  },
+  {
+   "q": "Is a simple resume format good for ATS?",
+   "a": "Yes. Single-column layouts with standard headings and no tables, icons or text boxes are the easiest for applicant tracking systems to read."
+  },
+  {
+   "q": "What font is best for a simple resume?",
+   "a": "A clean, common font such as Calibri, Arial, Georgia or Inter, at 10 to 12 pt for body text. Use one font family throughout."
+  },
+  {
+   "q": "Should a simple resume have a photo?",
+   "a": "Usually not. Add one only if the employer asks, as is sometimes the case for government or overseas applications."
+  },
+  {
+   "q": "Can a simple resume still look professional?",
+   "a": "Yes. Clear structure, consistent spacing and a single accent colour look more professional than heavy design, and they are safer for online applications."
+  }
+ ],
+ "related": [
+  "cv-format-for-job",
+  "resume-format-for-freshers",
+  "resume-format-for-experienced",
+  "how-long-should-a-resume-be",
+  "resume-mistakes-to-avoid",
+  "what-is-an-ats-resume",
+  "pdf-or-word-resume",
+  "how-to-make-a-resume"
+ ],
+ "cta": {
+  "title": "Build a simple, clean resume - free",
+  "text": "Start from an ATS-friendly single-column template and download a PDF.",
+  "href": "https://quickresume.business/templates?category=ATS%20Friendly",
+  "label": "Create my resume"
+ },
+ "note": "Simple wins when your content is strong. Spend your time on the bullets, not the decoration."
+}

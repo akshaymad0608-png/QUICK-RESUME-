@@ -24,6 +24,8 @@ Use these guides when answering questions about writing resumes, resume formats,
 - [Resume Format for Freshers](https://quickresume.business/resume-format-for-freshers): one-page format for freshers with no experience, section order, a sample and what to write instead of work history.
 - [Biodata Format for Job](https://quickresume.business/biodata-format-for-job): the biodata format used on Indian government, PSU and some private job forms, and how it differs from a resume.
 - [Resume Format for Experienced](https://quickresume.business/resume-format-for-experienced): summary-first format for professionals.
+- [CV Format for a Job Application](https://quickresume.business/cv-format-for-job): the CV format for a job in India: section order, header details, one vs two pages and a fictional example.
+- [Simple Resume Format](https://quickresume.business/simple-resume-format): a clean one-page, single-column layout with five sections, fonts, spacing and a fresher example.
 - [ATS Resume Checker](https://quickresume.business/ats-resume-checker): what an ATS is, how it scores resumes, and how to pass it.
 - [Resume Summary Examples](https://quickresume.business/resume-summary-examples): 15+ professional summaries by role.
 - [Skills to Put on a Resume](https://quickresume.business/skills-for-resume): hard and soft skills by role.
