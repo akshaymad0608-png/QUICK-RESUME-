@@ -1,6 +1,6 @@
 import { FC, useState, useRef, useEffect } from 'react';
 import { TemplateData } from '../data/templates';
-import { ResumeData } from '../types';
+import { buildPreviewData, previewShowsPhoto } from '../data/templatePreviews';
 import Classic from './templates/Classic';
 import Modern from './templates/Modern';
 import Minimal from './templates/Minimal';
@@ -10,79 +10,11 @@ import Sidebar from './templates/Sidebar';
 import Timeline from './templates/Timeline';
 import Creative from './templates/Creative';
 
-const mockData = (color: string): ResumeData => ({
-  personalInfo: {
-    firstName: "Alex",
-    lastName: "Morgan",
-    jobTitle: "Senior Marketing Manager",
-    email: "alex.morgan@email.com",
-    phone: "(555) 123-4567",
-    phoneCode: "+1",
-    location: "New York, NY",
-    city: "New York",
-    country: "USA",
-    linkedin: "linkedin.com/in/alex",
-    portfolio: "",
-    website: "alexmorgan.com",
-    address: "",
-    photoUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&h=200&auto=format&fit=crop",
-  },
-  summary: "A highly motivated and results-driven Senior Marketing Manager with over 8 years of experience in leading comprehensive marketing strategies, driving brand awareness, and optimizing customer acquisition pipelines. Demonstrated success in scaling digital campaigns.",
-  experience: [
-    {
-      id: "1",
-      company: "Global Tech Inc.",
-      jobTitle: "Senior Marketing Manager",
-      city: "New York",
-      country: "USA",
-      startDate: "2019",
-      endDate: "Present",
-      isPresent: true,
-      description: "• Led the complete overhaul of the digital marketing strategy, resulting in a 40% increase in lead generation and a 25% reduction in CPA.\n• Managed a cross-functional team of 15 members, fostering a culture of innovation.\n• Directed successful multi-channel product launches, generating over $5M in first-quarter sales."
-    },
-    {
-      id: "2",
-      company: "Creative Solutions",
-      jobTitle: "Marketing Specialist",
-      city: "San Francisco",
-      country: "USA",
-      startDate: "2015",
-      endDate: "2019",
-      isPresent: false,
-      description: "• Developed and executed targeted social media campaigns, growing audience engagement by 150% over two years.\n• Conducted comprehensive market research to identify trends and optimize content strategy."
-    }
-  ],
-  education: [
-    {
-      id: "1",
-      schoolName: "University of Business Admin",
-      degree: "Bachelor of Science",
-      fieldOfStudy: "Marketing",
-      city: "Boston",
-      country: "USA",
-      startYear: "2011",
-      endYear: "2015",
-      description: "Graduated with Honors. President of the Marketing Club."
-    }
-  ],
-  skills: ["Digital Marketing", "SEO/SEM", "Content Strategy", "Team Leadership", "Data Analysis", "CRM (Salesforce)", "Adobe Creative Suite"],
-  projects: [],
-  certifications: [],
-  languages: [],
-  design: {
-    template: "any",
-    color: color,
-    headingFont: "Inter, sans-serif",
-    bodyFont: "Inter, sans-serif",
-    fontSize: "13px",
-    lineHeight: "1.6",
-    spacing: "normal",
-    pageStyle: "classic"
-  }
-});
-
-export const ActualResume: FC<{ layout: string; color: string }> = ({ layout, color }) => {
-  const data = mockData(color);
+/* `template` is optional: the card passes it so the preview uses a role-matched
+   sample persona; the homepage and builder pass only a layout and get the
+   general one. */
+export const ActualResume: FC<{ layout: string; color: string; template?: TemplateData }> = ({ layout, color, template }) => {
+  const data = buildPreviewData(template ?? { id: 'preview', layout, category: 'Professional' } as TemplateData, color);
 
   return (
     <div style={{ width: "794px", minWidth: "794px", height: "1123px", minHeight: "1123px" }} className="bg-white overflow-hidden text-left relative pointer-events-none">
@@ -98,21 +30,55 @@ export const ActualResume: FC<{ layout: string; color: string }> = ({ layout, co
   );
 };
 
+const LAYOUT_LABEL: Record<string, string> = {
+  classic: 'Single column',
+  modern: 'Single column',
+  minimal: 'Single column',
+  executive: 'Single column',
+  'two-column': 'Two column',
+  sidebar: 'Sidebar',
+  creative: 'Creative',
+  timeline: 'Timeline',
+};
+
 /* Accent swatches offered on every card */
-const SWATCHES = ['#171D2F', '#3A4FD8', '#1D4ED8', '#B91C1C', '#7C3AED'];
+const SWATCHES = ['#171D2F', '#5B3DF5', '#1D4ED8', '#0F766E', '#B91C1C', '#EA580C'];
+
+/* Default accent per template, so the "Colorful" templates open as different
+   colours instead of all starting blue. Anything not listed falls back to the
+   category default below. */
+const DEFAULT_COLOR_BY_ID: Record<string, string> = {
+  'pro-blue': '#1D4ED8',
+  'modern-orange': '#EA580C',
+  'sky-blue-minimal': '#0284C7',
+  'creative-red': '#B91C1C',
+  'creative-pink': '#DB2777',
+  'colorful-teal': '#0F766E',
+  'colorful-emerald': '#047857',
+  'colorful-purple': '#6D28D9',
+  'colorful-navy': '#1E3A8A',
+  'colorful-gold': '#A16207',
+  'layout-darkhead': '#171D2F',
+  'layout-gradient': '#7C3AED',
+  'general-grey': '#475569',
+  'twocol-dark': '#171D2F',
+};
 
 const defaultColorFor = (template: TemplateData): string => {
+  const byId = DEFAULT_COLOR_BY_ID[template.id];
+  if (byId) return byId;
   if (template.id.includes('blue')) return '#1D4ED8';
   if (template.id.includes('red')) return '#B91C1C';
-  if (template.id.includes('green')) return '#3A4FD8';
   if (template.id.includes('black')) return '#171D2F';
   switch (template.category) {
     case 'Colorful': return '#1D4ED8';
     case 'Creative':
     case 'Designer': return '#7C3AED';
     case 'Developer': return '#3A4FD8';
-    case 'Healthcare': return '#1D4ED8';
+    case 'Healthcare': return '#0F766E';
     case 'Marketing': return '#B91C1C';
+    case 'Teacher': return '#0F766E';
+    case 'Engineering': return '#1D4ED8';
     default: return '#171D2F';
   }
 };
@@ -173,7 +139,7 @@ export const ResumeTemplateCard: FC<{
         >
           {visible ? (
             <div className="origin-top-left absolute top-0 left-0" style={{ transform: `scale(${scale})`, width: "794px", height: "1123px" }}>
-              <ActualResume layout={template.layout} color={activeColor} />
+              <ActualResume layout={template.layout} color={activeColor} template={template} />
             </div>
           ) : (
             <div className="absolute inset-0 animate-pulse bg-gradient-to-b from-white to-pine-tint" aria-hidden="true" />
@@ -190,11 +156,13 @@ export const ResumeTemplateCard: FC<{
           </button>
         </div>
 
-        {/* Badges */}
+        {/* Badges: layout type, plus Photo where the layout carries a profile picture */}
         <div className="absolute top-3 left-3 flex gap-1.5">
-          <span className="text-[11px] font-bold bg-white/95 text-ink px-2.5 py-1 rounded-full shadow-sm">ATS ✓</span>
-          {template.badge === 'Premium' && (
-            <span className="text-[11px] font-bold bg-ink text-white px-2.5 py-1 rounded-full">Pro</span>
+          {LAYOUT_LABEL[template.layout] && (
+            <span className="text-[11px] font-bold bg-white/95 text-ink px-2.5 py-1 rounded-full shadow-sm">{LAYOUT_LABEL[template.layout]}</span>
+          )}
+          {previewShowsPhoto(template) && (
+            <span className="text-[11px] font-bold bg-ink text-white px-2.5 py-1 rounded-full">Photo</span>
           )}
         </div>
       </div>
@@ -222,7 +190,7 @@ export const ResumeTemplateCard: FC<{
               />
             ))}
           </div>
-          <span className="text-[12px] font-medium text-mist">PDF · DOCX</span>
+          <span className="text-[12px] font-medium text-mist">PDF · Word</span>
         </div>
       </div>
     </div>

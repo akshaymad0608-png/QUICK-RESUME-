@@ -93,6 +93,16 @@ const GROUPS: GuideGroup[] = [
         description: 'The exact biodata format for a job application: personal details, education, experience and the declaration line.',
       },
       {
+        slug: 'cv-format-for-job',
+        title: 'CV Format for a Job Application',
+        description: 'The standard CV format for jobs in India: section order, header details, length and a fictional example.',
+      },
+      {
+        slug: 'simple-resume-format',
+        title: 'Simple Resume Format',
+        description: 'A clean one-page, single-column layout with five sections, plus fonts, spacing and mistakes to avoid.',
+      },
+      {
         slug: 'how-long-should-a-resume-be',
         title: 'How Long Should a Resume Be?',
         description: 'One page or two? A simple rule of thumb by experience level, and how to shorten a resume that is too long.',
@@ -271,7 +281,7 @@ const Resources: FC = () => {
       <Seo
         path="/resources"
         title="Free Resume Guides & Career Resources | QuickResume"
-        description="20 free guides on resume format, ATS, CV vs resume, summaries, headlines and skills, plus role guides for software engineers and teachers."
+        description="22 free guides on resume format, ATS, CV vs resume, summaries, headlines and skills, plus role guides for software engineers and teachers."
         jsonLd={itemListSchema}
       />
 

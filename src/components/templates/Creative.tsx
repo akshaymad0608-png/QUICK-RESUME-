@@ -17,14 +17,14 @@ const Creative: FC<TemplateProps> = ({ data }) => {
       {/* Abstract Header Shape */}
       <div className="relative overflow-hidden" style={{ minHeight: '300px' }}>
         <div className="absolute inset-0" style={{ backgroundColor: c, opacity: 0.1 }}></div>
-        <div className="absolute top-0 right-0 w-3/4 h-[400px] rounded-bl-full" style={{ backgroundColor: c, mixBlendMode: 'multiply' }}></div>
+        <div className="absolute top-0 right-0 w-[38%] h-[400px] rounded-bl-full" style={{ backgroundColor: c, mixBlendMode: 'multiply' }}></div>
         
         <div className="relative z-10 px-12 pt-16 pb-12 text-slate-900 flex justify-between items-start gap-8">
           <div className="flex-1">
-            <div className="text-6xl font-black uppercase mb-4 tracking-tighter mix-blend-difference" style={{ fontFamily: hf }}>
+            <div className="text-5xl font-black uppercase mb-4 tracking-tighter" style={{ fontFamily: hf }}>
               {personalInfo.firstName} {personalInfo.lastName}
             </div>
-            <h2 className="text-3xl font-light mb-8 opacity-90 mix-blend-difference" style={{ fontFamily: hf }}>
+            <h2 className="text-2xl font-light mb-8 opacity-90" style={{ fontFamily: hf }}>
               {personalInfo.jobTitle}
             </h2>
           </div>

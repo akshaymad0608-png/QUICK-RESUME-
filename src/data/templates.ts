@@ -33,10 +33,10 @@ export const TEMPLATES: TemplateData[] = [
   { id: 'creative-portfolio', name: 'Portfolio Display', description: 'Highlight visual projects.', badge: 'Premium', variant: 'Creative', category: 'Creative' , layout: 'creative' },
   
   { id: 'colorful-teal', name: 'Teal Corporate', description: 'Modern teal coloring.', badge: 'Premium', variant: 'Corporate', category: 'Colorful' , layout: 'classic' },
-  { id: 'colorful-emerald', name: 'Classic Modern', description: 'Fresh minimal elegant layout.', badge: 'Free', variant: 'Modern', category: 'Colorful' , layout: 'classic' },
-  { id: 'colorful-purple', name: 'Classic Executive', description: 'Luxury executive template.', badge: 'Premium', variant: 'Executive', category: 'Colorful' , layout: 'classic' },
-  { id: 'colorful-navy', name: 'Navy Executive', description: 'Dark navy professional layout.', badge: 'Premium', variant: 'Executive', category: 'Colorful' , layout: 'classic' },
-  { id: 'colorful-gold', name: 'Gold Executive', description: 'Premium gold accents.', badge: 'Premium', variant: 'Executive', category: 'Colorful' , layout: 'classic' },
+  { id: 'colorful-emerald', name: 'Classic Modern', description: 'Fresh minimal elegant layout.', badge: 'Free', variant: 'Modern', category: 'Colorful' , layout: 'modern' },
+  { id: 'colorful-purple', name: 'Classic Executive', description: 'Luxury executive template.', badge: 'Premium', variant: 'Executive', category: 'Colorful' , layout: 'executive' },
+  { id: 'colorful-navy', name: 'Navy Executive', description: 'Dark navy professional layout.', badge: 'Premium', variant: 'Executive', category: 'Colorful' , layout: 'sidebar' },
+  { id: 'colorful-gold', name: 'Gold Executive', description: 'Premium gold accents.', badge: 'Premium', variant: 'Executive', category: 'Colorful' , layout: 'two-column' },
   
   { id: 'exec-premium', name: 'Black Premium', description: 'Premium clean corporate layout.', badge: 'Premium', variant: 'Executive', category: 'Executive' , layout: 'executive' },
   { id: 'exec-formal', name: 'Executive Formal', description: 'Formal styling for senior roles.', badge: 'Free', variant: 'Executive', category: 'Executive' , layout: 'executive' },
@@ -47,27 +47,27 @@ export const TEMPLATES: TemplateData[] = [
   { id: 'corp-modern', name: 'Corporate Modern', description: 'Soft modern corporate look.', badge: 'Free', variant: 'Corporate', category: 'Corporate' , layout: 'modern' },
   { id: 'corp-structured', name: 'Structured Data', description: 'Data heavy corporate structure.', badge: 'Premium', variant: 'Corporate', category: 'Corporate' , layout: 'sidebar' },
   
-  { id: 'fresher-basic', name: 'Fresher Basic', description: 'Perfect structure for freshers.', badge: 'Free', variant: 'Fresher', category: 'Fresher' , layout: 'modern' },
+  { id: 'fresher-basic', name: 'Fresher Basic', description: 'Perfect structure for freshers.', badge: 'Free', variant: 'Fresher', category: 'Fresher' , layout: 'classic' },
   { id: 'fresher-modern', name: 'Fresher Modern', description: 'Modern twist on fresher format.', badge: 'Free', variant: 'Fresher', category: 'Fresher' , layout: 'modern' },
-  { id: 'fresher-skills', name: 'Fresher Skills Focus', description: 'Focus on projects and skills.', badge: 'Premium', variant: 'Fresher', category: 'Fresher' , layout: 'modern' },
+  { id: 'fresher-skills', name: 'Fresher Skills Focus', description: 'Focus on projects and skills.', badge: 'Premium', variant: 'Fresher', category: 'Fresher' , layout: 'two-column' },
   
   { id: 'student-intern', name: 'Internship Ready', description: 'Optimized for internships.', badge: 'Free', variant: 'Student', category: 'Student' , layout: 'modern' },
-  { id: 'student-scholar', name: 'Academic Scholar', description: 'Focus on research and GPA.', badge: 'Premium', variant: 'Student', category: 'Student' , layout: 'modern' },
-  { id: 'student-uni', name: 'University Classic', description: 'Standard university layout.', badge: 'Free', variant: 'Student', category: 'Student' , layout: 'modern' },
+  { id: 'student-scholar', name: 'Academic Scholar', description: 'Focus on research and GPA.', badge: 'Premium', variant: 'Student', category: 'Student' , layout: 'executive' },
+  { id: 'student-uni', name: 'University Classic', description: 'Standard university layout.', badge: 'Free', variant: 'Student', category: 'Student' , layout: 'classic' },
   
   { id: 'dev-software', name: 'Software Engineer', description: 'Clean structure for tech stack.', badge: 'Free', variant: 'Developer', category: 'Developer' , layout: 'classic' },
-  { id: 'dev-frontend', name: 'Frontend Dev', description: 'Highlighting UI projects.', badge: 'Free', variant: 'Developer', category: 'Developer' , layout: 'classic' },
-  { id: 'dev-backend', name: 'Backend System', description: 'Focus on architectures.', badge: 'Premium', variant: 'Developer', category: 'Developer' , layout: 'classic' },
-  { id: 'dev-ai', name: 'AI Engineer', description: 'Tech-forward AI styling.', badge: 'Premium', variant: 'Developer', category: 'Developer' , layout: 'classic' },
-  { id: 'dev-data', name: 'Data Analyst', description: 'Clean data-focused layout.', badge: 'Free', variant: 'Developer', category: 'Developer' , layout: 'classic' },
+  { id: 'dev-frontend', name: 'Frontend Dev', description: 'Highlighting UI projects.', badge: 'Free', variant: 'Developer', category: 'Developer' , layout: 'modern' },
+  { id: 'dev-backend', name: 'Backend System', description: 'Focus on architectures.', badge: 'Premium', variant: 'Developer', category: 'Developer' , layout: 'minimal' },
+  { id: 'dev-ai', name: 'AI Engineer', description: 'Tech-forward AI styling.', badge: 'Premium', variant: 'Developer', category: 'Developer' , layout: 'sidebar' },
+  { id: 'dev-data', name: 'Data Analyst', description: 'Clean data-focused layout.', badge: 'Free', variant: 'Developer', category: 'Developer' , layout: 'two-column' },
   
-  { id: 'designer-ui', name: 'UI/UX Designer', description: 'Clean minimalist designer base.', badge: 'Free', variant: 'Designer', category: 'Designer' , layout: 'creative' },
+  { id: 'designer-ui', name: 'UI/UX Designer', description: 'Clean minimalist designer base.', badge: 'Free', variant: 'Designer', category: 'Designer' , layout: 'modern' },
   { id: 'designer-graphic', name: 'Graphic Designer', description: 'Bold and creative block layout.', badge: 'Premium', variant: 'Designer', category: 'Designer' , layout: 'creative' },
-  { id: 'designer-product', name: 'Product Manager', description: 'Balanced UI and logic format.', badge: 'Premium', variant: 'Designer', category: 'Designer' , layout: 'creative' },
+  { id: 'designer-product', name: 'Product Manager', description: 'Balanced UI and logic format.', badge: 'Premium', variant: 'Designer', category: 'Designer' , layout: 'two-column' },
   
-  { id: 'marketing-digital', name: 'Digital Marketing', description: 'Focus on reach and funnels.', badge: 'Free', variant: 'Marketing', category: 'Marketing' , layout: 'classic' },
+  { id: 'marketing-digital', name: 'Digital Marketing', description: 'Focus on reach and funnels.', badge: 'Free', variant: 'Marketing', category: 'Marketing' , layout: 'modern' },
   { id: 'marketing-sales', name: 'Sales Professional', description: 'Highlighting quota metrics.', badge: 'Free', variant: 'Marketing', category: 'Marketing' , layout: 'classic' },
-  { id: 'marketing-hr', name: 'HR Manager', description: 'Structured human resources look.', badge: 'Premium', variant: 'Marketing', category: 'Marketing' , layout: 'classic' },
+  { id: 'marketing-hr', name: 'HR Manager', description: 'Structured human resources look.', badge: 'Premium', variant: 'Marketing', category: 'Marketing' , layout: 'two-column' },
   
   { id: 'health-nurse', name: 'Registered Nurse', description: 'Healthcare standard layout.', badge: 'Free', variant: 'Healthcare', category: 'Healthcare' , layout: 'two-column' },
   { id: 'health-doctor', name: 'Medical Doctor', description: 'Clean clinical formatting.', badge: 'Premium', variant: 'Healthcare', category: 'Healthcare' , layout: 'two-column' },
@@ -75,10 +75,10 @@ export const TEMPLATES: TemplateData[] = [
   { id: 'finance-accountant', name: 'Accountant Check', description: 'Strict table-like details.', badge: 'Free', variant: 'Finance', category: 'Finance' , layout: 'executive' },
   
   { id: 'teacher-edu', name: 'Educator Pro', description: 'Academic focused structure.', badge: 'Free', variant: 'Teacher', category: 'Teacher' , layout: 'classic' },
-  { id: 'teacher-tutor', name: 'Tutor Format', description: 'Friendly soft layout.', badge: 'Premium', variant: 'Teacher', category: 'Teacher' , layout: 'classic' },
+  { id: 'teacher-tutor', name: 'Tutor Format', description: 'Friendly soft layout.', badge: 'Premium', variant: 'Teacher', category: 'Teacher' , layout: 'modern' },
   
   { id: 'eng-mechanical', name: 'Mechanical Engineer', description: 'Structured and bold.', badge: 'Free', variant: 'Engineering', category: 'Engineering' , layout: 'classic' },
-  { id: 'eng-civil', name: 'Civil Engineer', description: 'Project portfolio focus.', badge: 'Premium', variant: 'Engineering', category: 'Engineering' , layout: 'classic' },
+  { id: 'eng-civil', name: 'Civil Engineer', description: 'Project portfolio focus.', badge: 'Premium', variant: 'Engineering', category: 'Engineering' , layout: 'executive' },
   
   { id: 'ats-friendly', name: 'ATS Optimized', description: 'Safest layout for ATS parsers.', badge: 'Free', variant: 'ATS Friendly', category: 'ATS Friendly' , layout: 'minimal' },
   { id: 'ats-modern', name: 'ATS Modernized', description: 'Modern but fully readable.', badge: 'Premium', variant: 'ATS Friendly', category: 'ATS Friendly' , layout: 'minimal' },

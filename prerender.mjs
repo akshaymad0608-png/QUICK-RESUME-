@@ -66,8 +66,8 @@ const ROUTES = [
     ],
     faqVisibleOnly: true,
   },
-  { path: '/templates', itemListFromTemplates: true, title: '60+ Free Resume Templates by Role & Industry | QuickResume', keywords: 'free resume templates, ATS resume templates, resume templates for freshers, resume templates for developers, professional resume templates, CV templates, resume format', description: 'ATS-friendly resume templates for freshers, developers, designers, executives, healthcare and finance — free to try and exports to a clean PDF.',
-    h1: '60+ Free Resume Templates by Role & Industry',
+  { path: '/templates', itemListFromTemplates: true, title: 'Free Resume Templates 2026 — ATS-Friendly, PDF | QuickResume', keywords: 'free resume templates, resume templates free download, resume template, cv format, ATS resume templates, resume templates for freshers, resume templates for developers, professional resume templates, CV templates, resume format', description: 'Free resume templates to download as PDF: ATS-friendly layouts for freshers, developers, designers, nurses, teachers and executives. No sign-up.',
+    h1: 'Free Resume Templates for Every Job and Career Stage',
     intro: 'Browse ATS-friendly resume templates for freshers, developers, designers, executives, healthcare, finance and more. Every template is free to try, easy to edit and exports to a clean PDF that passes applicant tracking systems.',
     sections: [
       { h2: 'Template categories', points: [
@@ -87,10 +87,12 @@ const ROUTES = [
       ] },
     ],
     faq: [
-      { question: 'Which resume template is best for freshers?', answer: 'The Fresher and Student category has 6 templates designed for a first resume with no work history. They emphasise education, projects, internships and skills over a long work history section.' },
-      { question: 'Are these resume templates ATS-friendly?', answer: 'Yes. Every template uses standard section headings, clean fonts and no graphics or text boxes that ATS software cannot parse. Each one is built for ATS readability, though no template can guarantee how every applicant tracking system will read it.' },
-      { question: 'Can I download the resume as a PDF?', answer: 'Yes. Every template can be exported to a clean, recruiter-ready PDF in one click — no sign-up or payment required.' },
-      { question: 'Which template should I use for a software engineer resume?', answer: 'The Developer and Designer category has 8 templates built around technical skills, projects and GitHub/portfolio links. The ATS Friendly templates also work well for software engineering roles where the resume may be screened automatically.' },
+      { question: "Are these resume templates free to download?", answer: "Yes. Every template is free to use and exports to a PDF with no sign-up and no watermark. You can also download a Word-compatible copy from the export panel." },
+      { question: "Which resume template is best for freshers?", answer: "Pick a single-column Fresher or Student template. They put education, projects and skills near the top, which is where a first resume is strongest. Keep it to one page." },
+      { question: "Which template is safest for ATS?", answer: "Single-column layouts with standard headings, such as the ATS Friendly, Classic and Minimal templates. Two-column and creative layouts look good to people but can confuse some parsers, so use them when you send the resume directly to a person." },
+      { question: "Should I use a template with a photo?", answer: "For most private-sector jobs in India a photo is optional, and many recruiters prefer none. Add one only if the employer asks for it, as is common for some government, hospitality and overseas roles. Photo templates are tagged on the card." },
+      { question: "Can I switch template after I start writing?", answer: "Yes. Your content is stored separately from the design, so you can change template, accent colour and font at any time without retyping anything." },
+      { question: "Is a resume template the same as a resume format?", answer: "Not quite. The format is the order of sections, such as fresher or experienced. The template is how it looks: fonts, colours and columns. Choose the format for your stage first, then a template that carries it well." },
     ] },
   { path: '/improve', app: true, appName: 'QuickResume ATS Resume Checker', title: 'Free ATS Resume Checker & Fixer — Instant Score', keywords: 'resume checker, ATS score checker, improve resume, resume fixer, AI resume checker, ATS resume score, resume optimization, how to improve resume', description: 'Upload your PDF or DOCX to get an instant ATS score, then let AI rewrite bullets, fix grammar and suggest the skills recruiters want — free.',
     h1: 'Improve My Resume — Free AI Resume Checker',
@@ -161,7 +163,7 @@ const ROUTES = [
       { question: 'How long should a cover letter be?', answer: 'Three paragraphs and under one page is the standard. Opening paragraph: why you want this role and company. Middle paragraph: your most relevant achievement or two with evidence. Closing: a clear call to action. QuickResume\'s generator follows this structure automatically.' },
       { question: 'Is this cover letter generator free?', answer: 'Yes — free to generate and download, no sign-up or credit card required.' },
     ] },
-  { path: '/resources', title: 'Free Resume Guides & Career Resources | QuickResume', description: '20 free guides on resume format, ATS, CV vs resume, summaries, headlines and skills, plus role guides for software engineers and teachers.',
+  { path: '/resources', title: 'Free Resume Guides & Career Resources | QuickResume', description: '22 free guides on resume format, ATS, CV vs resume, summaries, headlines and skills, plus role guides for software engineers and teachers.',
     h1: 'Career Resources & Resume Guides',
     intro: 'Expert advice, ready-to-use resume outlines, strong action verbs and ATS formatting tips to help you build a resume that gets past the bots and in front of recruiters — so you land interviews faster.',
     sections: [
@@ -248,7 +250,7 @@ const ROUTES = [
 // replaces this block on mount — it only gives a non-JS crawler a path to
 // every route that already exists.
 const GUIDES = [
-  ['/how-to-make-a-resume','Resume kaise banaye (how to make a resume)'],['/resume-format-for-freshers','Resume format for freshers'],['/biodata-format-for-job','Biodata format for job'],['/resume-format-for-experienced','Resume format for experienced'],
+  ['/how-to-make-a-resume','Resume kaise banaye (how to make a resume)'],['/resume-format-for-freshers','Resume format for freshers'],['/biodata-format-for-job','Biodata format for job'],['/resume-format-for-experienced','Resume format for experienced'],['/cv-format-for-job','CV format for a job application'],['/simple-resume-format','Simple resume format'],
   ['/what-is-an-ats-resume','What is an ATS resume'],['/how-long-should-a-resume-be','How long should a resume be'],['/ats-resume-checker','ATS resume checker guide'],
   ['/resume-summary-examples','Resume summary examples'],['/resume-headline-examples','Resume headline examples'],['/career-objective-for-resume','Career objective for resume'],
   ['/skills-for-resume','Skills for resume'],['/cover-letter-format','Cover letter format'],['/cv-vs-resume','CV vs resume'],
