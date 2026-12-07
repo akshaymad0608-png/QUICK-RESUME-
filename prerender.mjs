@@ -26,8 +26,8 @@ function readTemplates() {
 }
 
 const ROUTES = [
-  { path: '/', app: true, title: 'Free AI Resume Builder — ATS Templates | QuickResume', keywords: 'free resume builder, AI resume builder, ATS resume builder, resume templates, free resume maker, resume creator, ATS friendly resume, resume builder for freshers', description: 'Build a job-winning, ATS-friendly resume in minutes. 60+ free templates, plus AI writing, an ATS score checker and a cover letter generator.',
-    h1: 'Free AI Resume Builder — ATS-Friendly Templates',
+  { path: '/', app: true, title: 'Quick Resume Builder — Free AI & ATS Templates | QuickResume', keywords: 'free resume builder, AI resume builder, ATS resume builder, resume templates, free resume maker, resume creator, ATS friendly resume, resume builder for freshers', description: 'A quick resume builder with 60+ free ATS-friendly templates. Write with AI, check your ATS score and export a PDF in about ten minutes — free.',
+    h1: 'Quick Resume Builder — Free, ATS-Friendly Templates',
     intro: 'QuickResume helps you build a job-winning, ATS-friendly resume in minutes. Choose from 60+ free templates for freshers, developers, designers and executives, then use AI to write your summary, rewrite bullet points, check your ATS score and generate a matching cover letter — free, with no sign-up.',
     sections: [
       { h2: 'What you get', points: [
