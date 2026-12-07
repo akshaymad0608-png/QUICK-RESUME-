@@ -7,65 +7,65 @@ export default {
   theme: {
     extend: {
       colors: {
-        // "Counsel" palette — deep navy + champagne gold on cool off-white.
+        // "Gallery" palette — near-black ink, violet accent, clean white page (portfolio-gallery look).
         // Same class names as every earlier system (bg-pine, text-ink, text-seal)
         // so changing what a name POINTS TO restyles the whole site from here;
         // renaming them would mean editing every component for nothing.
         // src/index.css carries the same values as CSS variables — the two must
         // move together.
-        paper: '#F6F7FA',
+        paper: '#FFFFFF',
         card: '#FFFFFF',
-        ink: '#0B1020',
-        'ink-soft': '#283044',
-        pine: '#14213D',
-        'pine-deep': '#0E1830',
-        'pine-tint': '#EDF0F6',
-        seal: '#C9A24A',
+        ink: '#0D0C22',
+        'ink-soft': '#3D3D4E',
+        pine: '#0D0C22',
+        'pine-deep': '#2A2940',
+        'pine-tint': '#F3F3F4',
+        seal: '#8B6CFF',
         // Gold is a mid tone: it clears 4.5:1 against ink but only ~2.5:1
         // against white. seal is for dark surfaces, seal-deep for light ones.
-        'seal-deep': '#8A6A1E',
-        'seal-tint': '#F7F1E1',
-        mist: '#5B6478',
-        line: '#E3E7EF',
-        'ink-muted': '#9BA4B9', // muted text on dark bg-ink surfaces only
+        'seal-deep': '#5B3DF5',
+        'seal-tint': '#F0ECFF',
+        mist: '#6E6D7A',
+        line: '#E7E7E9',
+        'ink-muted': '#A8A7B8', // muted text on dark bg-ink surfaces only
 
         /* Back-compat aliases */
-        primary: '#14213D',
-        'primary-hover': '#0E1830',
-        'primary-light': '#EDF0F6',
-        accent: '#C9A24A',
-        'bg-page': '#F6F7FA',
-        page: '#F6F7FA',
+        primary: '#0D0C22',
+        'primary-hover': '#2A2940',
+        'primary-light': '#F3F3F4',
+        accent: '#8B6CFF',
+        'bg-page': '#FFFFFF',
+        page: '#FFFFFF',
         'bg-surface': '#FFFFFF',
         surface: '#FFFFFF',
-        'text-heading': '#0B1020',
-        heading: '#0B1020',
-        'text-body': '#39414F',
-        body: '#39414F',
-        'text-muted': '#5B6478',
-        muted: '#5B6478',
-        border: '#E3E7EF',
-        success: '#14213D',
-        'success-light': '#EDF0F6',
+        'text-heading': '#0D0C22',
+        heading: '#0D0C22',
+        'text-body': '#3D3D4E',
+        body: '#3D3D4E',
+        'text-muted': '#6E6D7A',
+        muted: '#6E6D7A',
+        border: '#E7E7E9',
+        success: '#0D0C22',
+        'success-light': '#F3F3F4',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Playfair Display', 'Georgia', 'serif'],
+        display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
         mono: ['IBM Plex Mono', 'ui-monospace', 'monospace'],
       },
       boxShadow: {
         // Tighter and softer than before, and tinted navy rather than neutral
         // black: a wide grey blur is what makes a card look cheap.
-        card: '0 1px 2px rgba(11,16,32,.04), 0 10px 28px -16px rgba(11,16,32,.10)',
-        lift: '0 2px 6px rgba(11,16,32,.05), 0 26px 50px -22px rgba(11,16,32,.22)',
-        hair: '0 0 0 1px rgba(11,16,32,.06)',
+        card: '0 1px 2px rgba(13,12,34,.04), 0 10px 28px -16px rgba(13,12,34,.10)',
+        lift: '0 2px 6px rgba(13,12,34,.05), 0 26px 50px -22px rgba(13,12,34,.22)',
+        hair: '0 0 0 1px rgba(13,12,34,.06)',
       },
       borderRadius: {
-        // One step less rounded across the board. Pill buttons read consumer
-        // app; a 10px corner reads tailored.
-        xl: '0.625rem',
-        '2xl': '0.875rem',
-        '3xl': '1.25rem',
+        // Gallery look: soft, generously rounded cards; pill buttons.
+        lg: '0.75rem',
+        xl: '1rem',
+        '2xl': '1.25rem',
+        '3xl': '1.75rem',
       },
     },
   },

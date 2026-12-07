@@ -22,7 +22,7 @@ export default function ChooseTemplate() {
   const navigate = useNavigate();
   const { data, updateSection } = useResume();
   const [searchParams, setSearchParams] = useSearchParams();
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState(() => searchParams.get('q') || '');
 
   /* The category lives in the URL so the resource pages can link straight to the
      templates that fit them — /templates?category=Fresher from the fresher guide
@@ -83,7 +83,7 @@ export default function ChooseTemplate() {
         <section className="bg-ruled border-b border-line">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-10 lg:pt-16 lg:pb-14">
             <p className="eyebrow mb-4">Template library</p>
-            <h1 className="font-display text-4xl sm:text-5xl text-ink font-semibold mb-4 max-w-2xl leading-tight">
+            <h1 className="font-display text-4xl sm:text-6xl text-ink mb-4 max-w-3xl leading-[1.05]">
               Pick the template your industry expects
             </h1>
             <p className="text-lg max-w-xl">
@@ -115,8 +115,8 @@ export default function ChooseTemplate() {
                   aria-pressed={activeCategory === category}
                   className={`whitespace-nowrap px-4 py-2 rounded-full text-[13px] font-semibold border transition-colors ${
                     activeCategory === category
-                      ? 'bg-ink text-paper border-ink'
-                      : 'bg-card text-ink-soft border-line hover:border-ink/40'
+                      ? 'bg-ink text-white border-ink'
+                      : 'text-ink-soft border-transparent bg-pine-tint hover:bg-line'
                   }`}
                 >
                   {category}
@@ -132,11 +132,11 @@ export default function ChooseTemplate() {
             <h2 className="text-xl sm:text-2xl font-bold text-ink">
               {activeCategory === 'All' ? 'All templates' : `${activeCategory} templates`}
             </h2>
-            <span className="font-mono text-xs tracking-[0.14em] uppercase text-mist">{filteredTemplates.length} results</span>
+            <span className="text-sm font-semibold text-mist">{filteredTemplates.length} results</span>
           </div>
 
           {filteredTemplates.length > 0 ? (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-12">
               {filteredTemplates.map(tpl => (
                 <TemplateCard key={tpl.id} template={tpl} onSelect={handleSelect} />
               ))}

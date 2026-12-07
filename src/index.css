@@ -6,45 +6,35 @@
 @layer base {
   :root {
     /*
-      ── QuickResume "Counsel" system ────────────────────
-      Replaces the teal-and-amber "Field Notes" system, on request
-      ("poora colours and design aese karo look premium aana chaiye").
+      ── QuickResume "Gallery" system ────────────────────
+      Portfolio-gallery look on request ("dribbble.com jaisa poori site"):
+      clean white page, near-black ink, one violet accent, bold tight sans
+      headings, soft rounded cards and pill buttons.
 
-      Names stay the same (pine, seal, ink, paper, mist, line) because every
-      component references them as bg-pine / text-ink / font-display —
-      changing what a name POINTS TO restyles the whole site from one place;
-      changing the NAMES would mean touching every component for no reason.
-      tailwind.config.js carries the same values; the two must move together.
-
-      Direction: warm cream and amber read friendly but inexpensive — a
-      notebook. Premium in this category is the register of a law firm or a
-      private bank: a deep navy that is almost black, champagne gold used
-      sparingly as punctuation rather than as a second brand colour, true
-      white cards on a cool off-white page, and hairlines thin enough to
-      read as ruled lines on paper stock.
-
-      Type does as much of the work as colour: a high-contrast serif
-      (Playfair Display) for headings over a neutral grotesque (Inter) for
-      body, with the mono kept for eyebrow labels so the structure still
-      reads like a spec sheet. All three were already being fetched.
+      Token NAMES (pine, seal, ink, paper, mist, line) are unchanged from the
+      earlier systems because every component references them; changing what
+      a name POINTS TO restyles the site from here. tailwind.config.js carries
+      the same values; the two must move together.
+      seal is for dark surfaces, seal-deep wherever the accent has to sit on a
+      light one (it clears 4.5:1 on white).
     */
-    --color-paper: #F6F7FA;        /* cool off-white page            */
+    --color-paper: #FFFFFF;        /* cool off-white page            */
     --color-card: #FFFFFF;         /* raised surfaces — true white   */
-    --color-ink: #0B1020;          /* near-black, navy-leaning       */
-    --color-ink-soft: #283044;
-    --color-pine: #14213D;         /* primary action — deep navy     */
-    --color-pine-deep: #0E1830;    /* hover                          */
-    --color-pine-tint: #EDF0F6;    /* soft navy wash                 */
-    --color-seal: #C9A24A;         /* accent — champagne gold        */
+    --color-ink: #0D0C22;          /* near-black, navy-leaning       */
+    --color-ink-soft: #3D3D4E;
+    --color-pine: #0D0C22;         /* primary action — deep navy     */
+    --color-pine-deep: #2A2940;    /* hover                          */
+    --color-pine-tint: #F3F3F4;    /* soft navy wash                 */
+    --color-seal: #8B6CFF;         /* accent — champagne gold        */
     /* Gold is a mid tone: ~7:1 against ink, only ~2.5:1 against white. Use
        seal on dark surfaces and seal-deep wherever gold has to sit on a
        light one, or it fails contrast as text. */
-    --color-seal-deep: #8A6A1E;
-    --color-seal-tint: #F7F1E1;
-    --color-mist: #5B6478;         /* muted text, cool gray          */
-    --color-line: #E3E7EF;         /* cool hairline                  */
+    --color-seal-deep: #5B3DF5;
+    --color-seal-tint: #F0ECFF;
+    --color-mist: #6E6D7A;         /* muted text, cool gray          */
+    --color-line: #E7E7E9;         /* cool hairline                  */
     /* Muted text ON DARK ink surfaces (footer copy, dark tool cards). */
-    --color-ink-muted: #9BA4B9;
+    --color-ink-muted: #A8A7B8;
 
     /* Back-compat aliases used by older components */
     --color-primary: var(--color-pine);
@@ -57,8 +47,8 @@
     --color-surface: var(--color-card);
     --color-text-heading: var(--color-ink);
     --color-heading: var(--color-ink);
-    --color-text-body: #39414F;
-    --color-body: #39414F;
+    --color-text-body: #3D3D4E;
+    --color-body: #3D3D4E;
     --color-text-muted: var(--color-mist);
     --color-muted: var(--color-mist);
     --color-border: var(--color-line);
@@ -66,7 +56,7 @@
     --color-success-light: var(--color-pine-tint);
 
     --font-sans: 'Inter', system-ui, sans-serif;
-    --font-display: 'Playfair Display', Georgia, serif;
+    --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
   }
 }
@@ -86,31 +76,28 @@ body {
 
 h1, h2, .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
+/* Gallery look: headings are bold, tight sans — not light serif. */
+h1, h2 { font-weight: 800; }
+h3.font-display { font-weight: 700; }
 
-/* Mono eyebrow labels — the structural voice of the site */
+/* Eyebrow labels — small violet pill chips */
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  /* Was the primary, which is now near-black and read as body text rather
-     than as a label. The darkened gold is the accent and still clears
-     4.5:1 on paper and card. Dark sections override it with !text-seal. */
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   color: var(--color-seal-deep);
+  background: var(--color-seal-tint);
+  border-radius: 9999px;
+  padding: 6px 14px;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
-.eyebrow::before {
-  content: "";
-  width: 26px;
-  height: 1px;
-  background: currentColor;
-  opacity: .75;
-}
+/* Dark sections override the colour with !text-seal; keep the chip subtle there. */
+.bg-ink .eyebrow, .bg-pine .eyebrow { background: rgba(255,255,255,0.10); }
 
 /* Visible keyboard focus, everywhere */
 :focus-visible {
@@ -137,7 +124,7 @@ h1, h2, .font-display {
 
 .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
 .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-.custom-scrollbar::-webkit-scrollbar-thumb { background: #C3C9D6; border-radius: 9999px; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #C9C8D4; border-radius: 9999px; }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--color-mist); }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -156,25 +143,25 @@ h1, h2, .font-display {
   }
 }
 
-/* Faint ruled-paper texture for hero surfaces */
+/* Soft violet glow behind hero surfaces (was a ruled-paper texture). */
 .bg-ruled {
-  background-image: linear-gradient(to bottom, rgba(11, 16, 32, 0.05) 1px, transparent 1px);
-  background-size: 100% 34px;
+  background-image:
+    radial-gradient(60% 50% at 50% 0%, rgba(139, 108, 255, 0.14) 0%, transparent 70%);
 }
 .bg-grid-pattern,
 .bg-grid-pattern-light {
   background-size: 40px 40px;
-  background-image: linear-gradient(to right, rgba(11, 16, 32, 0.045) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(11, 16, 32, 0.045) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(13, 12, 34, 0.045) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(13, 12, 34, 0.045) 1px, transparent 1px);
 }
 
-/* Amber "ATS approved" seal */
+/* "ATS score" badge */
 .seal-stamp {
   font-family: var(--font-mono);
   border: 1.5px solid var(--color-seal);
   color: var(--color-seal-deep);
   background: var(--color-seal-tint);
-  transform: rotate(-4deg);
+  transform: rotate(-3deg);
 }
 
 /* AdSense: never show ads on builder, tool, sign-in or error screens (see AdGuard in App.tsx).
@@ -190,7 +177,7 @@ html:not([data-ads="on"]) [id^="google_ads_iframe"] {
 
 /* Gradient template band and scrolling pills */
 .qr-gradient-band {
-  background: linear-gradient(115deg, #0B1020 0%, #14213D 45%, #8A6A1E 85%, #C9A24A 100%);
+  background: linear-gradient(115deg, #0D0C22 0%, #1E1650 45%, #5B3DF5 85%, #8B6CFF 100%);
 }
 .qr-marquee { animation: qr-scroll 60s linear infinite; }
 .qr-marquee-rev { animation-direction: reverse; animation-duration: 70s; }
@@ -201,4 +188,10 @@ html:not([data-ads="on"]) [id^="google_ads_iframe"] {
 @keyframes qr-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
   .qr-marquee { animation: none; }
+}
+
+/* Gallery look: solid and accent buttons are pills. Scoped to button/a so
+   cards and panels that happen to use bg-pine keep their own radius. */
+button.bg-pine, a.bg-pine, button.bg-seal, a.bg-seal {
+  border-radius: 9999px;
 }

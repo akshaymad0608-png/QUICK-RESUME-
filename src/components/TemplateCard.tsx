@@ -160,30 +160,30 @@ export const ResumeTemplateCard: FC<{
   };
 
   return (
-    <div className="flex flex-col group h-full rounded-2xl border border-line bg-card shadow-card hover:shadow-lift transition-shadow overflow-hidden">
+    <div className="flex flex-col group h-full">
       {/* Preview */}
       <div
         ref={wrapperRef}
-        className="w-full bg-[#EDEFF4] p-5 sm:p-7 flex justify-center items-center h-[420px] sm:h-[500px] relative overflow-hidden cursor-pointer border-b border-line"
+        className="w-full bg-pine-tint rounded-2xl p-5 sm:p-7 flex justify-center items-center h-[400px] sm:h-[460px] relative overflow-hidden cursor-pointer ring-1 ring-transparent group-hover:ring-seal/40 group-hover:shadow-lift transition-all duration-300"
         onClick={handleSelect}
       >
         <div
           style={{ width: `${794 * scale}px`, height: `${1123 * scale}px` }}
-          className="bg-white shadow-lg shrink-0 relative group-hover:scale-[1.02] transition-transform duration-500 origin-center overflow-hidden"
+          className="bg-white shadow-lg rounded-md shrink-0 relative group-hover:scale-[1.03] transition-transform duration-500 origin-center overflow-hidden"
         >
           {visible ? (
             <div className="origin-top-left absolute top-0 left-0" style={{ transform: `scale(${scale})`, width: "794px", height: "1123px" }}>
               <ActualResume layout={template.layout} color={activeColor} />
             </div>
           ) : (
-            <div className="absolute inset-0 animate-pulse bg-gradient-to-b from-white to-[#EDEFF4]" aria-hidden="true" />
+            <div className="absolute inset-0 animate-pulse bg-gradient-to-b from-white to-pine-tint" aria-hidden="true" />
           )}
         </div>
 
         {/* Hover action */}
-        <div className="absolute inset-0 bg-ink/0 group-hover:bg-ink/5 transition-colors flex items-center justify-center pointer-events-none">
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/55 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-5 pointer-events-none">
           <button
-            className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 bg-pine hover:bg-pine-deep text-white rounded-full px-7 py-3 text-sm font-bold shadow-lift translate-y-3 group-hover:translate-y-0 transition-all duration-300 pointer-events-auto"
+            className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 bg-white hover:bg-pine-tint text-ink rounded-full px-6 py-2.5 text-sm font-bold shadow-lift translate-y-3 group-hover:translate-y-0 transition-all duration-300 pointer-events-auto"
             onClick={handleSelect}
           >
             Use this template
@@ -192,21 +192,21 @@ export const ResumeTemplateCard: FC<{
 
         {/* Badges */}
         <div className="absolute top-3 left-3 flex gap-1.5">
-          <span className="font-mono text-[10px] tracking-[0.14em] uppercase bg-card/95 text-pine border border-line px-2 py-1 rounded">ATS ✓</span>
+          <span className="text-[11px] font-bold bg-white/95 text-ink px-2.5 py-1 rounded-full shadow-sm">ATS ✓</span>
           {template.badge === 'Premium' && (
-            <span className="font-mono text-[10px] tracking-[0.14em] uppercase bg-ink text-seal px-2 py-1 rounded">Pro</span>
+            <span className="text-[11px] font-bold bg-ink text-white px-2.5 py-1 rounded-full">Pro</span>
           )}
         </div>
       </div>
 
       {/* Details */}
-      <div className="p-5 flex flex-col gap-3 flex-1">
+      <div className="pt-4 px-1 flex flex-col gap-3 flex-1">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h3 className="text-[17px] font-bold text-ink leading-snug">{template.name}</h3>
             <p className="text-[13px] text-mist mt-0.5 line-clamp-2">{template.description}</p>
           </div>
-          <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-mist border border-line rounded px-2 py-1 whitespace-nowrap mt-0.5">{template.category}</span>
+          <span className="text-[12px] font-semibold text-seal-deep bg-seal-tint rounded-full px-3 py-1 whitespace-nowrap mt-0.5">{template.category}</span>
         </div>
 
         <div className="flex justify-between items-center mt-auto pt-1">
@@ -222,7 +222,7 @@ export const ResumeTemplateCard: FC<{
               />
             ))}
           </div>
-          <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-mist">PDF · DOCX</span>
+          <span className="text-[12px] font-medium text-mist">PDF · DOCX</span>
         </div>
       </div>
     </div>

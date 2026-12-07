@@ -61,7 +61,7 @@ export const CookieConsent: FC = () => {
     <div
       role="dialog"
       aria-label="Cookie preferences"
-      className="fixed z-[60] left-3 right-3 bottom-3 sm:left-6 sm:right-auto sm:bottom-6 sm:max-w-[560px] rounded-[28px] bg-ink text-paper shadow-[0_18px_50px_rgba(11,16,32,0.35)] p-4 sm:p-5"
+      className="fixed z-[60] left-3 right-3 bottom-3 sm:left-6 sm:right-auto sm:bottom-6 sm:max-w-[560px] rounded-3xl bg-ink text-paper shadow-[0_18px_50px_rgba(13,12,34,0.35)] p-4 sm:p-5"
     >
       <div className="flex items-start gap-4">
         <LogoMark className="w-10 h-10 shrink-0 hidden sm:block" />
