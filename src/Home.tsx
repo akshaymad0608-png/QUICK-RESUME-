@@ -173,8 +173,8 @@ export const Home: FC = () => {
     <div className="min-h-screen bg-paper text-body font-sans selection:bg-pine selection:text-white overflow-x-hidden">
       <Seo
         path="/"
-        title="Free AI Resume Builder — ATS Templates | QuickResume"
-        description="Build a job-winning, ATS-friendly resume in minutes. 60+ free templates, plus AI writing, an ATS score checker and a cover letter generator."
+        title="Quick Resume Builder — Free AI & ATS Templates | QuickResume"
+        description="A quick resume builder with 60+ free ATS-friendly templates. Write with AI, check your ATS score and export a PDF in about ten minutes — free."
       />
 
       <Navbar />
