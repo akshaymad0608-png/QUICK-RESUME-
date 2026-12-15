@@ -66,13 +66,13 @@ const ROUTES = [
     ],
     faqVisibleOnly: true,
   },
-  { path: '/templates', itemListFromTemplates: true, title: 'Free Resume Templates 2026 — ATS-Friendly, PDF | QuickResume', keywords: 'free resume templates, resume templates free download, resume template, cv format, ATS resume templates, resume templates for freshers, resume templates for developers, professional resume templates, CV templates, resume format', description: 'Free resume templates to download as PDF: ATS-friendly layouts for freshers, developers, designers, nurses, teachers and executives. No sign-up.',
+  { path: '/templates', itemListFromTemplates: true, title: 'Free Resume Templates 2026 — ATS-Friendly, PDF | QuickResume', keywords: 'free resume templates, resume templates free download, resume template, cv format, ATS resume templates, resume templates for freshers, resume templates for developers, professional resume templates, CV templates, resume format', description: 'Free business and professional resume templates to download as PDF: ATS-friendly layouts for freshers, developers, nurses, teachers and executives. No sign-up.',
     h1: 'Free Resume Templates for Every Job and Career Stage',
     intro: 'Browse ATS-friendly resume templates for freshers, developers, designers, executives, healthcare, finance and more. Every template is free to try, easy to edit and exports to a clean PDF that passes applicant tracking systems.',
     sections: [
       { h2: 'Template categories', points: [
         'Colorful — bold, warm and pastel accent colours across 12 templates',
-        'Executive and Corporate — 9 templates designed for senior and leadership roles',
+        'Executive and Corporate — 9 templates designed for senior and leadership roles, also a good fit for a business resume',
         'Developer and Designer — 8 templates built around tech skills and portfolio work',
         'Creative and Minimal — 8 templates from bare-bones single-column to sidebar layouts',
         'Fresher and Student — 6 templates for a first resume with no work history',
