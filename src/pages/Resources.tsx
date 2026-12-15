@@ -191,6 +191,11 @@ const GROUPS: GuideGroup[] = [
     icon: Briefcase,
     guides: [
       {
+        slug: 'resume-for-business',
+        title: 'Business Resume: Format, Sample and Template',
+        description: 'How to write a business resume for sales, operations, BBA/MBA and analyst roles: format, summary examples, a fictional sample and measurable bullets.',
+      },
+      {
         slug: 'resume-for-accountant',
         title: 'Accountant Resume for India',
         description: 'How to write an accountant resume in India: Tally, GST, TDS, Excel, reconciliations, audits, CA Inter and bullet rewrites with a fictional example.',
