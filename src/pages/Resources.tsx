@@ -191,6 +191,21 @@ const GROUPS: GuideGroup[] = [
     icon: Briefcase,
     guides: [
       {
+        slug: 'resume-for-12th-pass',
+        title: '12th Pass Resume Kaise Banaye',
+        description: '12th pass ke liye resume kaise banaye: sahi format, kya likhna hai, bina experience ke skills aur projects, aur ek kalpnik example. Free, PDF mein.',
+      },
+      {
+        slug: 'job-application-kaise-likhe',
+        title: 'Job Application Kaise Likhe',
+        description: 'Job ke liye application kaise likhe: letter ka format, Hinglish aur English sample, email application ka subject aur kya attach karna hai. Free guide.',
+      },
+      {
+        slug: 'resume-mein-hobbies-strengths',
+        title: 'Resume Mein Hobbies, Strengths aur Weakness Kya Likhein',
+        description: 'Resume mein hobbies kaise likhe, strengths kya batayein aur weakness poochhne par kya jawab dein. Examples ke saath Hinglish guide.',
+      },
+      {
         slug: 'resume-for-business',
         title: 'Business Resume: Format, Sample and Template',
         description: 'How to write a business resume for sales, operations, BBA/MBA and analyst roles: format, summary examples, a fictional sample and measurable bullets.',
