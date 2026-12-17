@@ -45,19 +45,38 @@ const inlineImages = async (node: HTMLElement) => {
   }));
 };
 
-/** Sample pixels to detect an all-white (blank) capture. */
+/**
+ * Detect an all-white (blank) capture.
+ *
+ * The old check read five single pixel rows of the full-size canvas. On a
+ * resume where those rows fell between lines of text (sparse or short
+ * resumes, tag lists, wide margins) it saw only white, called a good capture
+ * "blank", threw it away and reported "PDF Generation failed".
+ *
+ * This shrinks the whole canvas to a small thumbnail first, which averages
+ * ink from every row into visible grey, then looks for any non-white pixel.
+ * A truly blank capture stays pure white and still counts as blank.
+ */
 const canvasLooksBlank = (canvas: HTMLCanvasElement): boolean => {
-  const ctx = canvas.getContext('2d');
-  if (!ctx || canvas.width === 0 || canvas.height === 0) return true;
-  const rows = [0.1, 0.3, 0.5, 0.7, 0.9];
-  for (const rf of rows) {
-    const y = Math.floor(canvas.height * rf);
-    const { data } = ctx.getImageData(0, Math.min(y, canvas.height - 1), canvas.width, 1);
-    for (let i = 0; i < data.length; i += 16) {
-      if (data[i] < 245 || data[i + 1] < 245 || data[i + 2] < 245) return false;
-    }
+  if (canvas.width === 0 || canvas.height === 0) return true;
+  const w = Math.min(240, canvas.width);
+  const h = Math.max(1, Math.round((canvas.height * w) / canvas.width));
+  const small = document.createElement('canvas');
+  small.width = w;
+  small.height = h;
+  const ctx = small.getContext('2d', { willReadFrequently: true });
+  if (!ctx) return true;
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, w, h);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(canvas, 0, 0, w, h);
+  const { data } = ctx.getImageData(0, 0, w, h);
+  let ink = 0;
+  for (let i = 0; i < data.length; i += 4) {
+    if (data[i] < 250 || data[i + 1] < 250 || data[i + 2] < 250) ink++;
   }
-  return true;
+  return ink < 8;
 };
 
 const capture = (node: HTMLElement, height: number) =>
