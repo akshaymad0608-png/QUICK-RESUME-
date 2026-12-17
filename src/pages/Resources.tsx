@@ -57,6 +57,11 @@ const GROUPS: GuideGroup[] = [
         description: 'Mobile ya laptop se resume banane ka step-by-step tareeka, PDF format samet.',
       },
       {
+        slug: 'resume-review',
+        title: 'Resume Review: ₹299, 24 ghante mein feedback',
+        description: 'Apna resume bhejiye aur 24 ghante mein likhit feedback paiye: top fixes, ATS format check aur 3 bullets ke behtar examples. Paid service.',
+      },
+      {
         slug: 'ats-resume-checker',
         title: 'Free ATS Resume Checker',
         description: 'Upload your resume, get an instant score, and see exactly what to fix to get past the bots.',
