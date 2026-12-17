@@ -230,7 +230,7 @@ for (const [url, { html }] of pages) {
   const body = html.split(/<\/head>/i)[1] ?? '';
   for (const t of body.match(/<a\b[^>]*>/gi) ?? []) {
     let h = attr(t, 'href');
-    if (!h || /^(mailto:|tel:|javascript:|data:|#)/i.test(h)) continue;
+    if (!h || /^(mailto:|tel:|sms:|upi:|whatsapp:|javascript:|data:|#)/i.test(h)) continue;
     if (/^https?:|^\/\//.test(h)) { if (h.startsWith(ORIGIN)) h = h.slice(ORIGIN.length) || '/'; else continue; }
     if (!h.startsWith('/')) h = posix.join(url.endsWith('/') ? url : posix.dirname(url), h);
     const n = norm(h);
