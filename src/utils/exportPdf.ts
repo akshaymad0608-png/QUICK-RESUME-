@@ -164,6 +164,7 @@ export async function exportElementToPdf(element: HTMLElement, fileName: string,
   // 2. Capture. If it comes out blank, retry once without photos,
   //    then fall back to the browser's print engine (never blank).
   let canvas: HTMLCanvasElement | null = null;
+  let failure: unknown = null;
   try {
     canvas = await capture(element, contentHeight);
     if (canvasLooksBlank(canvas)) {
@@ -171,14 +172,24 @@ export async function exportElementToPdf(element: HTMLElement, fileName: string,
       await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
       canvas = await capture(element, contentHeight);
       element.querySelectorAll('img').forEach(img => { img.style.display = ''; });
-      if (canvasLooksBlank(canvas)) canvas = null;
+      if (canvasLooksBlank(canvas)) {
+        canvas = null;
+        failure = new Error('capture looked blank after retry');
+      }
     }
-  } catch {
+  } catch (err) {
     canvas = null;
+    failure = err;
   }
 
   if (!canvas) {
-    if (returnBlobUrl) throw new Error('PDF Generation failed');
+    if (returnBlobUrl) {
+      // Keep the real reason: the toast is generic, so the console is the only
+      // place a user can copy a useful error from.
+      const reason = failure instanceof Error ? failure.message : String(failure ?? 'unknown');
+      console.error('[PDF] capture failed:', failure);
+      throw new Error(`PDF Generation failed: ${reason}`);
+    }
     await printFallback(element);
     return 'print-dialog';
   }
