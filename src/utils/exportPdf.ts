@@ -88,7 +88,11 @@ const capture = (node: HTMLElement, height: number) =>
     backgroundColor: '#ffffff',
     imageTimeout: 8000,
     width: A4_W,
-    windowWidth: A4_W + 40,
+    // Must be a real desktop width. 834 (A4 + 40) makes current Chrome collapse the
+    // cloned layout: the capture comes out blank or with every line of text piled
+    // into the top-left corner. 1280 also keeps the lg: breakpoint on, so the PDF
+    // looks the same whatever size window the export is started from.
+    windowWidth: 1280,
     height,
     scrollX: 0,
     scrollY: 0,
