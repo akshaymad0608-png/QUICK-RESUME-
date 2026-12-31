@@ -8,6 +8,7 @@
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
+import { buildSync } from 'esbuild';
 
 const DIST = 'dist';
 const SITE = 'https://quickresume.business';
@@ -24,6 +25,21 @@ function readTemplates() {
   while ((m = re.exec(src))) out.push({ id: m[1], name: m[2].replace(/\\'/g, "'"), description: m[3].replace(/\\'/g, "'") });
   return out;
 }
+
+// The sample resumes on /templates, bundled from the same file the React page
+// uses, so the static HTML carries the full text of each sample.
+async function readSamples() {
+  const js = buildSync({ entryPoints: ['src/data/samples.ts'], bundle: true, format: 'esm', platform: 'node', write: false }).outputFiles[0].text;
+  return (await import('data:text/javascript;base64,' + Buffer.from(js).toString('base64'))).RESUME_SAMPLES;
+}
+const RESUME_SAMPLES = await readSamples();
+const samplesHtml = () => {
+  const lines = (t) => t.split('\n').map((l) => `<li>${esc(l.replace(/^•\s*/, ''))}</li>`).join('');
+  return `<h2 id="samples" style="font-size:20px;margin:28px 0 10px">Resume samples you can edit</h2><p style="font-size:15px;line-height:1.6;color:#444">Complete example resumes. The people and companies are made up.</p>` + RESUME_SAMPLES.map(({ title, text, persona: p, guide }) =>
+    `<h3 style="font-size:17px;margin:22px 0 4px">${esc(title)}</h3><div style="font-size:15px;line-height:1.6;color:#444"><p>${esc(text)}</p><p><b>${esc(`${p.firstName} ${p.lastName}, ${p.jobTitle}`)}</b><br>${esc(p.summary)}</p>`
+    + p.experience.map((e) => `<p><b>${esc(`${e.jobTitle}, ${e.company}`)}</b> (${esc(`${e.startDate} to ${e.endDate}`)})</p><ul>${lines(e.description)}</ul>`).join('')
+    + `<p>Education: ${esc(p.education.map((e) => `${e.degree}, ${e.fieldOfStudy}, ${e.schoolName}, ${e.endYear}`).join('; '))}</p><p>Skills: ${esc(p.skills.join(', '))}</p><p><a href="${guide.href}">${esc(guide.label)}</a></p></div>`).join('');
+};
 
 const ROUTES = [
   { path: '/', app: true, title: 'Quick Resume Builder — Free AI & ATS Templates | QuickResume', keywords: 'free resume builder, AI resume builder, ATS resume builder, resume templates, free resume maker, resume creator, ATS friendly resume, resume builder for freshers', description: 'A quick resume builder with 60+ free ATS-friendly templates. Write with AI, check your ATS score and export a PDF in about ten minutes — free.',
@@ -66,8 +82,8 @@ const ROUTES = [
     ],
     faqVisibleOnly: true,
   },
-  { path: '/templates', itemListFromTemplates: true, title: 'Free Resume Templates 2026 — ATS-Friendly, PDF | QuickResume', keywords: 'free resume templates, resume templates free download, resume template, cv format, ATS resume templates, resume templates for freshers, resume templates for developers, professional resume templates, CV templates, resume format', description: 'Free business and professional resume templates to download as PDF: ATS-friendly layouts for freshers, developers, nurses, teachers and executives. No sign-up.',
-    h1: 'Free Resume Templates for Every Job and Career Stage',
+  { path: '/templates', itemListFromTemplates: true, resumeSamples: true, title: 'Free Resume Templates & Samples 2026: Business, Fresher, PDF', keywords: 'business resume sample, business resume template, free resume samples, free resume templates, resume templates free download, resume template, cv format, ATS resume templates, resume templates for freshers, resume templates for developers, professional resume templates, CV templates, resume format', description: 'Free resume templates and filled-in resume samples: business, fresher, part-time, accountant and more. Edit a sample online and download a PDF. No sign-up.',
+    h1: 'Free Resume Templates and Samples for Every Job',
     intro: 'Browse ATS-friendly resume templates for freshers, developers, designers, executives, healthcare, finance and more. Every template is free to try, easy to edit and exports to a clean PDF that passes applicant tracking systems.',
     sections: [
       { h2: 'Template categories', points: [
@@ -92,6 +108,7 @@ const ROUTES = [
       { question: "Which template is safest for ATS?", answer: "Single-column layouts with standard headings, such as the ATS Friendly, Classic and Minimal templates. Two-column and creative layouts look good to people but can confuse some parsers, so use them when you send the resume directly to a person." },
       { question: "Should I use a template with a photo?", answer: "For most private-sector jobs in India a photo is optional, and many recruiters prefer none. Add one only if the employer asks for it, as is common for some government, hospitality and overseas roles. Photo templates are tagged on the card." },
       { question: "Can I switch template after I start writing?", answer: "Yes. Your content is stored separately from the design, so you can change template, accent colour and font at any time without retyping anything." },
+      { question: "What is the difference between a resume sample and a resume template?", answer: "A template is an empty design that you fill in. A sample is the same design with a complete example resume already written in it. Open a sample to see what to write in each section, then replace every line with your own details." },
       { question: "Is a resume template the same as a resume format?", answer: "Not quite. The format is the order of sections, such as fresher or experienced. The template is how it looks: fonts, colours and columns. Choose the format for your stage first, then a template that carries it well." },
     ] },
   { path: '/improve', app: true, appName: 'QuickResume ATS Resume Checker', title: 'Free ATS Resume Checker & Fixer — Instant Score', keywords: 'resume checker, ATS score checker, improve resume, resume fixer, AI resume checker, ATS resume score, resume optimization, how to improve resume', description: 'Upload your PDF or DOCX to get an instant ATS score, then let AI rewrite bullets, fix grammar and suggest the skills recruiters want — free.',
@@ -163,7 +180,7 @@ const ROUTES = [
       { question: 'How long should a cover letter be?', answer: 'Three paragraphs and under one page is the standard. Opening paragraph: why you want this role and company. Middle paragraph: your most relevant achievement or two with evidence. Closing: a clear call to action. QuickResume\'s generator follows this structure automatically.' },
       { question: 'Is this cover letter generator free?', answer: 'Yes — free to generate and download, no sign-up or credit card required.' },
     ] },
-  { path: '/resources', title: 'Free Resume Guides & Career Resources | QuickResume', description: '22 free guides on resume format, ATS, CV vs resume, summaries, headlines and skills, plus role guides for software engineers and teachers.',
+  { path: '/resources', title: 'Free Resume Guides & Career Resources | QuickResume', description: '40+ free guides on resume format, ATS, CV vs resume, summaries, headlines and skills, plus role guides for software engineers and teachers.',
     h1: 'Career Resources & Resume Guides',
     intro: 'Expert advice, ready-to-use resume outlines, strong action verbs and ATS formatting tips to help you build a resume that gets past the bots and in front of recruiters — so you land interviews faster.',
     sections: [
@@ -256,7 +273,7 @@ const GUIDES = [
   ['/skills-for-resume','Skills for resume'],['/cover-letter-format','Cover letter format'],['/cv-vs-resume','CV vs resume'],
   ['/resume-for-software-engineer','Software engineer resume'],['/resume-for-teacher','Teacher resume'],
   ['/cover-letter-for-freshers','Cover letter for freshers'],['/resume-for-internship','Resume for internship'],['/photo-on-resume-india','Photo on resume in India'],['/pdf-or-word-resume','PDF or Word resume'],['/projects-section-for-resume','Projects section in resume'],
-  ['/resume-career-gap','How to Explain a Career Gap on a Resume'],['/resume-for-12th-pass','12th Pass Resume Kaise Banaye'],['/job-application-kaise-likhe','Job Application Kaise Likhe'],['/resume-mein-hobbies-strengths','Resume Mein Hobbies, Strengths aur Weakness Kya Likhein'],['/resume-review','Resume Review: Rs 299, feedback in 24 hours'],['/resume-for-business','Business Resume: Format, Sample and Template'],['/resume-for-accountant','Accountant Resume for India'],['/resume-for-btech-freshers','B.Tech Fresher Resume for Campus Placements'],['/resume-for-career-change','How to Write a Career Change Resume'],['/resume-for-customer-support','Customer Support Resume'],['/resume-for-data-analyst','Data Analyst Resume for India'],['/resume-for-graphic-designer','Graphic Designer Resume'],['/resume-for-mba-freshers','MBA Fresher Resume for Campus Placements'],['/resume-for-nurse','Nurse Resume for India'],['/resume-for-sales-executive','Sales Executive Resume'],['/resume-keywords-from-job-description','How to Find Resume Keywords in a Job Description'],['/resume-mistakes-to-avoid','Common Resume Mistakes and How to Fix Them'],
+  ['/resume-career-gap','How to Explain a Career Gap on a Resume'],['/resume-for-12th-pass','12th Pass Resume Kaise Banaye'],['/job-application-kaise-likhe','Job Ke Liye Application Kaise Likhe'],['/10th-pass-resume-kaise-banaye','10th Pass Resume Kaise Banaye'],['/resume-kaise-bheje','Resume Kaise Bheje: Email aur WhatsApp'],['/resume-mein-hobbies-strengths','Resume Mein Hobbies, Strengths aur Weakness Kya Likhein'],['/resume-review','Resume Review: Rs 299, feedback in 24 hours'],['/resume-for-business','Business Resume: Format, Sample and Template'],['/resume-for-accountant','Accountant Resume for India'],['/resume-for-btech-freshers','B.Tech Fresher Resume for Campus Placements'],['/resume-for-career-change','How to Write a Career Change Resume'],['/resume-for-customer-support','Customer Support Resume'],['/resume-for-data-analyst','Data Analyst Resume for India'],['/resume-for-graphic-designer','Graphic Designer Resume'],['/resume-for-mba-freshers','MBA Fresher Resume for Campus Placements'],['/resume-for-nurse','Nurse Resume for India'],['/resume-for-sales-executive','Sales Executive Resume'],['/resume-keywords-from-job-description','How to Find Resume Keywords in a Job Description'],['/resume-mistakes-to-avoid','Common Resume Mistakes and How to Fix Them'],
 ];
 const GUIDE_NAV = '<nav aria-label="Resume guides"><h2 style="font-size:16px;margin:24px 0 8px">Resume guides</h2>' + GUIDES.map(([h,t]) => `<a href="${h}">${t}</a>`).join(' · ') + '</nav>';
 const NAV = '<nav aria-label="Sections"><a href="/templates">Resume templates</a> · <a href="/improve">Improve my resume</a> · <a href="/examples">Resume examples</a> · <a href="/ai-tools">AI resume tools</a> · <a href="/cover-letter">Cover letter generator</a> · <a href="/pricing">Pricing</a> · <a href="/resources">Career resources</a> · <a href="/start">Start your resume</a> · <a href="/build">Resume builder</a> · <a href="/linkedin-headline-generator">LinkedIn headline generator</a> · <a href="/interview-thank-you-email-generator">Interview thank-you email</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></nav>';
@@ -393,7 +410,7 @@ for (const route of ROUTES) {
     const faqHtml = route.faq?.length
       ? `<h2 style="font-size:20px;margin:28px 0 10px">Frequently asked questions</h2>` + route.faq.map((f) => `<h3 style="font-size:16px;margin:16px 0 4px">${esc(f.question)}</h3><p style="font-size:15px;line-height:1.6;color:#444;margin:0">${esc(f.answer)}</p>`).join('')
       : '';
-    const seoBlock = `<div id="prerender-seo" style="max-width:760px;margin:0 auto;padding:48px 20px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><h1 style="font-size:30px;line-height:1.2;margin:0 0 14px">${esc(route.h1)}</h1><p style="font-size:17px;line-height:1.6;color:#444">${esc(route.intro)}</p>${sectionsHtml}${faqHtml}${NAV}${GUIDE_NAV}</div>`;
+    const seoBlock = `<div id="prerender-seo" style="max-width:760px;margin:0 auto;padding:48px 20px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><h1 style="font-size:30px;line-height:1.2;margin:0 0 14px">${esc(route.h1)}</h1><p style="font-size:17px;line-height:1.6;color:#444">${esc(route.intro)}</p>${route.resumeSamples ? samplesHtml() : ''}${sectionsHtml}${faqHtml}${NAV}${GUIDE_NAV}</div>`;
     html = html.replace(/<div id="prerender-seo"[\s\S]*?<\/nav><\/div>/, seoBlock);
   }
 

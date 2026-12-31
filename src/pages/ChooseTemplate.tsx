@@ -3,6 +3,8 @@ import { Seo } from '../components/Seo';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useResume } from '../context/ResumeContext';
 import { TemplateCard } from '../components/TemplateCard';
+import { SampleCard } from '../components/SampleCard';
+import { RESUME_SAMPLES } from '../data/samples';
 import { TEMPLATES } from '../data/templates';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
@@ -42,6 +44,7 @@ const FAQS: { q: string; a: string }[] = [
   { q: 'Which template is safest for ATS?', a: 'Single-column layouts with standard headings, such as the ATS Friendly, Classic and Minimal templates. Two-column and creative layouts look good to people but can confuse some parsers, so use them when you send the resume directly to a person.' },
   { q: 'Should I use a template with a photo?', a: 'For most private-sector jobs in India a photo is optional, and many recruiters prefer none. Add one only if the employer asks for it, as is common for some government, hospitality and overseas roles. Photo templates are tagged on the card.' },
   { q: 'Can I switch template after I start writing?', a: 'Yes. Your content is stored separately from the design, so you can change template, accent colour and font at any time without retyping anything.' },
+  { q: 'What is the difference between a resume sample and a resume template?', a: 'A template is an empty design that you fill in. A sample is the same design with a complete example resume already written in it. Open a sample to see what to write in each section, then replace every line with your own details.' },
   { q: 'Is a resume template the same as a resume format?', a: 'Not quite. The format is the order of sections, such as fresher or experienced. The template is how it looks: fonts, colours and columns. Choose the format for your stage first, then a template that carries it well.' },
 ];
 
@@ -104,13 +107,13 @@ export default function ChooseTemplate() {
     <div className="min-h-screen bg-paper text-body font-sans flex flex-col selection:bg-pine selection:text-white">
       <Seo
         path="/templates"
-        title="Free Resume Templates 2026 — ATS-Friendly, PDF | QuickResume"
-        description="Free resume templates to download as PDF: ATS-friendly layouts for freshers, developers, designers, nurses, teachers and executives. No sign-up."
+        title="Free Resume Templates & Samples 2026: Business, Fresher, PDF"
+        description="Free resume templates and filled-in resume samples: business, fresher, part-time, accountant and more. Edit a sample online and download a PDF. No sign-up."
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          "name": "Resume Templates",
-          "description": "ATS-friendly resume templates by role and industry.",
+          "name": "Resume Templates and Samples",
+          "description": "Free resume templates and complete sample resumes by role and career stage.",
           "url": "https://quickresume.business/templates"
         }}
       />
@@ -123,10 +126,13 @@ export default function ChooseTemplate() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-10 lg:pt-16 lg:pb-14">
             <p className="eyebrow mb-4">Template library</p>
             <h1 className="font-display text-4xl sm:text-6xl text-ink mb-4 max-w-3xl leading-[1.05]">
-              Free resume templates for every job and career stage
+              Free resume templates and samples for every job
             </h1>
             <p className="text-lg max-w-xl">
               {TEMPLATES.length} free resume templates, organised by role, career stage and layout. Preview with realistic content, pick an accent colour and export a PDF. Switch template anytime — your content moves with you.
+            </p>
+            <p className="mt-4 text-[15px]">
+              Don’t want a blank page? <a className="text-pine-deep underline font-semibold" href="#samples">Start from a filled-in resume sample</a>.
             </p>
 
             <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -140,6 +146,19 @@ export default function ChooseTemplate() {
                   <span className="block text-[13px] text-mist mt-1">{q.text}</span>
                 </button>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Filled-in samples: open one in the builder instead of a blank page */}
+        <section id="samples" className="border-b border-line bg-paper scroll-mt-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 lg:py-20">
+            <h2 className="font-display text-3xl sm:text-4xl text-ink mb-3">Resume samples you can edit</h2>
+            <p className="text-[16px] max-w-2xl mb-8">
+              {RESUME_SAMPLES.length} complete resumes with a summary, work history and skills already written. Open one, replace the details with your own and download a free PDF. The people and companies are made up.
+            </p>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {RESUME_SAMPLES.map(s => <SampleCard key={s.id} sample={s} />)}
             </div>
           </div>
         </section>

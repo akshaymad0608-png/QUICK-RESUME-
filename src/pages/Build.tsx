@@ -2,7 +2,7 @@ import React, { FC, useState, useEffect, useRef } from 'react';
 import { exportElementToPdf } from '../utils/exportPdf';
 import { exportResumeToExcel } from '../utils/exportExcel';
 import { Seo } from '../components/Seo';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useResume } from '../context/ResumeContext';
 import { 
   Type, Palette, Layout as LayoutIcon, FileText, FileSpreadsheet, Feather, Download, 
@@ -30,6 +30,7 @@ import { ActualResume } from '../components/TemplateCard';
 import { ScaledPreview } from '../components/Preview/ScaledPreview';
 import ATSMatcher from '../components/ATSMatcher';
 import { TEMPLATES } from '../data/templates';
+import { findSample, sampleToResume } from '../data/samples';
 import { optimizeWorkExperience, enhanceBulletPoints, generateSummary } from '../services/geminiService';
 
 const customSectionPlaceholder = (title: string): string => {
@@ -46,7 +47,29 @@ const customSectionPlaceholder = (title: string): string => {
 
 const Build: FC = () => {
   const navigate = useNavigate();
-  const { data, updateSection } = useResume();
+  const { data, setData, updateSection } = useResume();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const sampleHandled = useRef(false);
+
+  // /build?sample=<id> opens a complete sample resume, ready to edit. A resume
+  // the visitor already started is only replaced after they agree.
+  useEffect(() => {
+    const sampleId = searchParams.get('sample');
+    if (!sampleId || sampleHandled.current) return;
+    sampleHandled.current = true;
+    setSearchParams({}, { replace: true });
+    const sample = findSample(sampleId);
+    if (!sample) return;
+    const started = Boolean(
+      data.personalInfo.firstName || data.summary || data.experience.length || data.education.length || data.skills.length || data.projects.length
+    );
+    if (started && !window.confirm('You already have a resume in the builder. Replace it with this sample? Your current text will be lost.')) {
+      toast('Your resume is unchanged.');
+      return;
+    }
+    setData(sampleToResume(sample));
+    toast.success('Sample opened. Replace the name, contact details and every line with your own.', { duration: 6000 });
+  }, [searchParams, setSearchParams, data, setData]);
   const [activeTab, setActiveTab] = useState<SidebarTab>('builder');
   const [templateCategory, setTemplateCategory] = useState('All');
   const [expandedSection, setExpandedSection] = useState<BuilderSection | null>('personal');

@@ -45,6 +45,28 @@ const TITLES = {
   'resume-for-internship': 'Resume for Internship',
 };
 
+// Copy-ready text blocks: a section may carry samples: [{ id, title, lang, text }].
+const COPY_CSS = `<style>
+  .sample{border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden;scroll-margin-top:84px;background:var(--card)}
+  .sample h3{margin:0;padding:14px 18px;font-size:17px;border-bottom:1px solid var(--line)}
+  .sample pre{margin:0;padding:16px 18px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:15.5px;line-height:1.65}
+  .sample .bar{padding:0 18px 16px}
+  .copy{font:inherit;font-weight:800;font-size:15px;min-height:46px;padding:10px 22px;border:0;border-radius:999px;background:var(--btn-bg);color:var(--btn-fg);cursor:pointer}
+  .copy:hover{background:var(--btn-bg-hover)}.copy:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>`;
+const COPY_JS = `<script>(function(){document.querySelectorAll('.copy').forEach(function(b){var t=b.textContent;b.addEventListener('click',function(){
+var pre=b.closest('.sample').querySelector('pre');
+function say(m){b.textContent=m;setTimeout(function(){b.textContent=t},2500)}
+function pick(){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);var ok=false;try{ok=document.execCommand('copy')}catch(e){}say(ok?'Copy ho gaya':'Text select ho gaya, ab copy kariye')}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(pre.textContent).then(function(){say('Copy ho gaya')},pick)}else{pick()}
+})})})()</script>`;
+const samplesHtml = (list = []) => list.map((x) => `
+  <div class="sample" id="${x.id}">
+    <h3>${esc(x.title)}</h3>
+    <pre lang="${x.lang}">${esc(x.text)}</pre>
+    <div class="bar"><button type="button" class="copy" aria-live="polite">Copy kariye</button></div>
+  </div>`).join('');
+
 const files = readdirSync(SRC).filter((f) => f.endsWith('.json'));
 const guides = files.map((f) => JSON.parse(readFileSync(join(SRC, f), 'utf8')));
 for (const g of guides) TITLES[g.slug] = g.h1 || TITLES[g.slug] || g.slug;
@@ -68,7 +90,7 @@ function build(g) {
 
   const article = {
     '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.description,
-    inLanguage: 'en', datePublished: g.published, dateModified: modified, mainEntityOfPage: url,
+    inLanguage: g.lang || 'en', datePublished: g.published, dateModified: modified, mainEntityOfPage: url,
     author: { '@type': 'Organization', name: 'QuickResume', url: `${SITE}/` },
     publisher: { '@id': `${SITE}/#org` }, image: `${SITE}/og-image.png`,
   };
@@ -97,7 +119,7 @@ function build(g) {
   <p class="lede">${esc(g.lede)}</p>
   <p class="meta">Updated ${monthYear(modified)} · By <a href="${SITE}/">QuickResume</a> · Free · No sign-up</p>
   <div class="toc"><b>Quick answer</b><p style="margin:8px 0 0">${g.quickAnswer}</p></div>
-${g.sections.map((s) => `  <h2>${esc(s.h2)}</h2>\n  ${s.html}`).join('\n')}
+${g.sections.map((s) => `  <h2>${esc(s.h2)}</h2>\n  ${s.html}${samplesHtml(s.samples)}`).join('\n')}
 ${g.note ? `  <div class="note">${esc(g.note)}</div>\n` : ''}  <div class="cta">
     <h2>${esc(g.cta.title)}</h2>
     <p style="color:var(--mist);margin:0 0 14px">${esc(g.cta.text)}</p>
@@ -113,8 +135,12 @@ ${related}
   </div>
 </main>`;
   html = html.replace(/<main class="wrap">[\s\S]*?<\/main>/, () => main);
+  if (g.lang) html = html.replace(/<html lang="[^"]*">/, `<html lang="${g.lang}">`);
+  if (g.sections.some((x) => x.samples)) {
+    html = html.replace('</head>', () => `${COPY_CSS}\n</head>`).replace('</body>', () => `${COPY_JS}\n</body>`);
+  }
   writeFileSync(join(OUT, `${g.slug}.html`), html);
-  const words = (g.lede + ' ' + g.quickAnswer + ' ' + g.sections.map((s) => s.h2 + ' ' + s.html).join(' ')).replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+  const words = (g.lede + ' ' + g.quickAnswer + ' ' + g.sections.map((s) => s.h2 + ' ' + s.html + ' ' + (s.samples || []).map((x) => x.text).join(' ')).join(' ')).replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
   console.log(`built ${g.slug}.html (~${words} words, ${g.faqs.length} FAQs)`);
 }
 
