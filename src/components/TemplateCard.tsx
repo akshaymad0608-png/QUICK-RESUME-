@@ -1,5 +1,6 @@
 import { FC, useState, useRef, useEffect } from 'react';
 import { TemplateData } from '../data/templates';
+import type { ResumeData } from '../types';
 import { buildPreviewData, previewShowsPhoto } from '../data/templatePreviews';
 import Classic from './templates/Classic';
 import Modern from './templates/Modern';
@@ -15,7 +16,11 @@ import Creative from './templates/Creative';
    general one. */
 export const ActualResume: FC<{ layout: string; color: string; template?: TemplateData }> = ({ layout, color, template }) => {
   const data = buildPreviewData(template ?? { id: 'preview', layout, category: 'Professional' } as TemplateData, color);
+  return <ResumePage layout={layout} data={data} />;
+};
 
+/* One A4 page of a resume, drawn in the given layout. */
+export const ResumePage: FC<{ layout: string; data: ResumeData }> = ({ layout, data }) => {
   return (
     <div style={{ width: "794px", minWidth: "794px", height: "1123px", minHeight: "1123px" }} className="bg-white overflow-hidden text-left relative pointer-events-none">
        {layout === 'modern' && <Modern data={data} />}

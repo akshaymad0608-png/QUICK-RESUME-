@@ -202,8 +202,18 @@ const GROUPS: GuideGroup[] = [
       },
       {
         slug: 'job-application-kaise-likhe',
-        title: 'Job Application Kaise Likhe',
-        description: 'Job ke liye application kaise likhe: letter ka format, Hinglish aur English sample, email application ka subject aur kya attach karna hai. Free guide.',
+        title: 'Job Ke Liye Application Kaise Likhe',
+        description: 'Job ke liye application kaise likhe: company, bank, school aur office ke 8 sample Hindi, Hinglish aur English mein. Copy kariye, naam badliye, bhej dijiye.',
+      },
+      {
+        slug: '10th-pass-resume-kaise-banaye',
+        title: '10th Pass Resume Kaise Banaye',
+        description: '10th pass ke liye resume kaise banaye bina experience ke: format, objective, skills aur helper, delivery, store job ka poora sample. Edit karke free PDF lijiye.',
+      },
+      {
+        slug: 'resume-kaise-bheje',
+        title: 'Resume Kaise Bheje: Email aur WhatsApp Par',
+        description: 'HR ko resume kaise bheje: email ka subject, body aur WhatsApp message ke 7 ready sample. PDF ka naam, attachment check aur follow-up ka tareeka bhi.',
       },
       {
         slug: 'resume-mein-hobbies-strengths',
@@ -306,7 +316,7 @@ const Resources: FC = () => {
       <Seo
         path="/resources"
         title="Free Resume Guides & Career Resources | QuickResume"
-        description="22 free guides on resume format, ATS, CV vs resume, summaries, headlines and skills, plus role guides for software engineers and teachers."
+        description="40+ free guides on resume format, ATS, CV vs resume, summaries, headlines and skills, plus role guides for software engineers and teachers."
         jsonLd={itemListSchema}
       />
 

@@ -74,9 +74,10 @@
  ],
  "cta": {
   "title": "Build your business resume - free",
-  "text": "Choose a clean template, add your results and download a PDF in minutes.",
-  "href": "https://quickresume.business/templates",
-  "label": "Create my resume →"
+  "text": "Open a complete business resume sample, replace the details with your own and download a free PDF.",
+  "href": "https://quickresume.business/build?sample=business-development",
+  "label": "Edit the business sample"
  },
- "note": "Every figure in the samples is fictional. Replace them with your own and keep only numbers you can explain."
+ "note": "Every figure in the samples is fictional. Replace them with your own and keep only numbers you can explain.",
+ "modified": "2026-12-31"
 }

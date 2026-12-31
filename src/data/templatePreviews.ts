@@ -7,7 +7,7 @@ import type { TemplateData } from './templates';
    leads with education and projects, and so on — instead of every card showing
    the same US marketing manager. */
 
-type Persona = Pick<ResumeData, 'summary' | 'experience' | 'education' | 'skills' | 'projects' | 'certifications' | 'languages'> & {
+export type Persona = Pick<ResumeData, 'summary' | 'experience' | 'education' | 'skills' | 'projects' | 'certifications' | 'languages'> & {
   firstName: string;
   lastName: string;
   jobTitle: string;
@@ -17,22 +17,22 @@ type Persona = Pick<ResumeData, 'summary' | 'experience' | 'education' | 'skills
 let n = 0;
 const id = () => String(++n);
 
-const exp = (company: string, jobTitle: string, city: string, startDate: string, endDate: string, bullets: string[]) => ({
+export const exp = (company: string, jobTitle: string, city: string, startDate: string, endDate: string, bullets: string[]) => ({
   id: id(), company, jobTitle, city, country: 'India', startDate, endDate,
   isPresent: endDate === 'Present', description: bullets.map(b => `• ${b}`).join('\n'),
 });
 
-const edu = (schoolName: string, degree: string, fieldOfStudy: string, city: string, startYear: string, endYear: string, description = '') => ({
+export const edu = (schoolName: string, degree: string, fieldOfStudy: string, city: string, startYear: string, endYear: string, description = '') => ({
   id: id(), schoolName, degree, fieldOfStudy, city, country: 'India', startYear, endYear, description,
 });
 
-const proj = (title: string, subtitle: string, description: string) => ({
+export const proj = (title: string, subtitle: string, description: string) => ({
   id: id(), title, subtitle, link: '', startDate: '', endDate: '', description,
 });
 
-const cert = (name: string, issuer: string, date: string) => ({ id: id(), name, issuer, date, link: '' });
+export const cert = (name: string, issuer: string, date: string) => ({ id: id(), name, issuer, date, link: '' });
 
-const PERSONAS: Record<string, Persona> = {
+export const PERSONAS: Record<string, Persona> = {
   general: {
     firstName: 'Priya', lastName: 'Sharma', jobTitle: 'Senior Marketing Manager', city: 'Bengaluru',
     summary: 'Marketing manager with 8 years in B2B SaaS. Led growth campaigns across paid, content and email, and built a team of 12. Known for turning scattered channels into one measurable funnel.',
@@ -253,6 +253,11 @@ export const previewShowsPhoto = (t: Pick<TemplateData, 'layout' | 'id'>) =>
 
 export function buildPreviewData(template: TemplateData, color: string): ResumeData {
   const p = PERSONAS[PERSONA_BY_CATEGORY[template.category] ?? 'general'];
+  return personaToResume(p, template.id, color, previewShowsPhoto(template) ? AVATAR : '');
+}
+
+/* Turns a sample persona into full builder data in the given template. */
+export function personaToResume(p: Persona, templateId: string, color: string, photoUrl = ''): ResumeData {
   const slug = `${p.firstName}.${p.lastName}`.toLowerCase();
   return {
     personalInfo: {
@@ -269,7 +274,7 @@ export function buildPreviewData(template: TemplateData, color: string): ResumeD
       portfolio: '',
       website: '',
       address: '',
-      photoUrl: previewShowsPhoto(template) ? AVATAR : '',
+      photoUrl,
     },
     summary: p.summary,
     experience: p.experience,
@@ -279,7 +284,7 @@ export function buildPreviewData(template: TemplateData, color: string): ResumeD
     certifications: p.certifications,
     languages: p.languages,
     design: {
-      template: template.id,
+      template: templateId,
       color,
       headingFont: 'Inter, sans-serif',
       bodyFont: 'Inter, sans-serif',
